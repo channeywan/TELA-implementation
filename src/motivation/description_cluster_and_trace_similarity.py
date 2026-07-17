@@ -1,13 +1,16 @@
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import logging
+import multiprocessing
 import random
 import sys
 from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from tqdm import tqdm
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 SRC_ROOT = PROJECT_ROOT / "src"
@@ -16,7 +19,7 @@ if str(SRC_ROOT) not in sys.path:
 
 from config.settings import DataConfig
 from data.loader import DiskDataLoader
-from data.text_embadding import build_hnsw_index, choose_device, embed_texts, query_embedding_neighbors
+from data.text_embadding import build_hnsw_index,  embed_texts, query_embedding_neighbors
 from data.waveform_similarity import (
     calc_constrained_dtw_distance,
     calc_constrained_dtw_matrix,
@@ -39,16 +42,16 @@ PAIR_SCALAR_METRICS = (
     ("peak_IOPS_similarity", "peak_IOPS", "Peak IOPS similarity"),
 )
 PAIR_TRACE_METRICS = (
-    ("dtw_IOPS_similarity", "IOPS", "IOPS trace DTW similarity"),
-    ("dtw_bandwidth_similarity", "bandwidth", "Bandwidth trace DTW similarity"),
+    ("dtw_IOPS_distance", "IOPS", "IOPS trace DTW distance"),
+    ("dtw_bandwidth_distance", "bandwidth", "Bandwidth trace DTW distance"),
 )
 PAIR_PLOT_SPECS = (
     ("avg_IOPS_similarity", "Average IOPS similarity", "topk_avg_IOPS_similarity.png"),
     ("avg_bandwidth_similarity", "Average bandwidth similarity", "topk_avg_bandwidth_similarity.png"),
     ("peak_bandwidth_similarity", "Peak bandwidth similarity", "topk_peak_bandwidth_similarity.png"),
     ("peak_IOPS_similarity", "Peak IOPS similarity", "topk_peak_IOPS_similarity.png"),
-    ("dtw_IOPS_similarity", "IOPS trace DTW similarity", "topk_dtw_IOPS_similarity.png"),
-    ("dtw_bandwidth_similarity", "Bandwidth trace DTW similarity", "topk_dtw_bandwidth_similarity.png"),
+    ("dtw_IOPS_distance", "IOPS trace DTW distance", "topk_dtw_IOPS_distance.png"),
+    ("dtw_bandwidth_distance", "Bandwidth trace DTW distance", "topk_dtw_bandwidth_distance.png"),
 )
 METRIC_CV_PLOTS = (
     ("peak_bandwidth_cv", "Peak BW CV", "cluster_metric_peak_bandwidth_cv.png"),
@@ -60,6 +63,48 @@ METRIC_CV_PLOTS = (
 plt.rcParams['font.family'] = ['serif']
 plt.rcParams['font.serif'] = ['Times New Roman']
 plt.rcParams['axes.unicode_minus'] = False
+
+PAIR_WORKER_ITEMS: pd.DataFrame | None = None
+PAIR_WORKER_METRIC_VALUES: dict[str, np.ndarray] | None = None
+PAIR_WORKER_NORMALIZED_TRACES: dict[str, np.ndarray] | None = None
+PAIR_WORKER_DTW_WINDOW: int | None = None
+
+
+def init_pair_similarity_worker(
+    items: pd.DataFrame,
+    metric_values: dict[str, np.ndarray],
+    normalized_traces: dict[str, np.ndarray],
+    dtw_window: int,
+) -> None:
+    global PAIR_WORKER_ITEMS
+    global PAIR_WORKER_METRIC_VALUES
+    global PAIR_WORKER_NORMALIZED_TRACES
+    global PAIR_WORKER_DTW_WINDOW
+    PAIR_WORKER_ITEMS = items
+    PAIR_WORKER_METRIC_VALUES = metric_values
+    PAIR_WORKER_NORMALIZED_TRACES = normalized_traces
+    PAIR_WORKER_DTW_WINDOW = dtw_window
+
+
+def pair_similarity_worker(task: tuple[int, list[tuple[int, float]]]) -> dict[str, object]:
+    if (
+        PAIR_WORKER_ITEMS is None
+        or PAIR_WORKER_METRIC_VALUES is None
+        or PAIR_WORKER_NORMALIZED_TRACES is None
+        or PAIR_WORKER_DTW_WINDOW is None
+    ):
+        raise RuntimeError("pair similarity worker was not initialized")
+    source_idx, neighbors = task
+    return pair_similarity_row(
+        PAIR_WORKER_ITEMS,
+        PAIR_WORKER_METRIC_VALUES,
+        PAIR_WORKER_NORMALIZED_TRACES,
+        source_idx,
+        neighbors,
+        PAIR_WORKER_DTW_WINDOW,
+    )
+
+
 class DisjointSet:
     def __init__(self, size: int):
         self.parent = list(range(size))
@@ -92,6 +137,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--device", default=None, help="sentence-transformers device, e.g. cuda or cpu.")
     parser.add_argument("--batch-size", type=int, default=512)
     parser.add_argument("--top-k", type=int, default=20)
+    parser.add_argument("--random-k", type=int, default=None, help="Random neighbors per item. Defaults to --top-k.")
+    parser.add_argument("--pair-workers", type=int, default=32, help="Worker processes for pair similarity calculation.")
     parser.add_argument("--text-threshold", type=float, default=0.9)
     parser.add_argument("--min-cluster-size", type=int, default=3)
     parser.add_argument("--max-dtw-samples", type=int, default=600)
@@ -206,14 +253,10 @@ def dtw_similarity(distance: float) -> float:
     return 1.0 / (1.0 + max(0.0, distance))
 
 
-def topk_pair_similarity_summary(
+def build_pair_similarity_inputs(
     items: pd.DataFrame,
     traces: np.ndarray,
-    labels: np.ndarray,
-    distances: np.ndarray,
-    text_threshold: float,
-    dtw_window: int,
-) -> pd.DataFrame:
+) -> tuple[dict[str, np.ndarray], dict[str, np.ndarray]]:
     metric_values = {
         source_column: pd.to_numeric(items[source_column], errors="coerce").to_numpy(dtype=np.float64)
         for _, source_column, _ in PAIR_SCALAR_METRICS
@@ -222,56 +265,194 @@ def topk_pair_similarity_summary(
         channel_name: normalize_traces(trace_channel(traces, channel_index))
         for channel_index, channel_name in enumerate(TRACE_CHANNELS)
     }
+    return metric_values, normalized_traces
 
-    rows = []
-    for source_idx, neighbor_row in enumerate(labels):
-        pair_values = {column: [] for column, _, _ in PAIR_SCALAR_METRICS}
-        pair_values.update({column: [] for column, _, _ in PAIR_TRACE_METRICS})
-        semantic_similarities = []
 
-        for neighbor_idx, distance in zip(neighbor_row, distances[source_idx]):
-            neighbor_idx = int(neighbor_idx)
-            if neighbor_idx == source_idx or neighbor_idx < 0 or neighbor_idx >= len(items):
-                continue
-            semantic_similarity = 1.0 - float(distance)
-            if semantic_similarity < text_threshold:
-                continue
+def pair_similarity_row(
+    items: pd.DataFrame,
+    metric_values: dict[str, np.ndarray],
+    normalized_traces: dict[str, np.ndarray],
+    source_idx: int,
+    neighbors: list[tuple[int, float]],
+    dtw_window: int,
+) -> dict[str, object]:
+    pair_values = {column: [] for column, _, _ in PAIR_SCALAR_METRICS}
+    pair_values.update({column: [] for column, _, _ in PAIR_TRACE_METRICS})
+    semantic_similarities = []
 
-            semantic_similarities.append(semantic_similarity)
-            for output_column, source_column, _ in PAIR_SCALAR_METRICS:
-                similarity = scalar_similarity(
-                    metric_values[source_column][source_idx],
-                    metric_values[source_column][neighbor_idx],
-                )
-                if np.isfinite(similarity):
-                    pair_values[output_column].append(similarity)
+    for neighbor_idx, semantic_similarity in neighbors:
+        neighbor_idx = int(neighbor_idx)
+        semantic_similarity = float(semantic_similarity)
+        if (
+            neighbor_idx == source_idx
+            or neighbor_idx < 0
+            or neighbor_idx >= len(items)
+            or not np.isfinite(semantic_similarity)
+        ):
+            continue
 
-            for output_column, channel_name, _ in PAIR_TRACE_METRICS:
-                distance = calc_constrained_dtw_distance(
-                    normalized_traces[channel_name][source_idx],
-                    normalized_traces[channel_name][neighbor_idx],
-                    window_size=dtw_window,
-                )
-                pair_values[output_column].append(dtw_similarity(distance))
+        semantic_similarities.append(semantic_similarity)
+        for output_column, source_column, _ in PAIR_SCALAR_METRICS:
+            similarity = scalar_similarity(
+                metric_values[source_column][source_idx],
+                metric_values[source_column][neighbor_idx],
+            )
+            if np.isfinite(similarity):
+                pair_values[output_column].append(similarity)
 
-        row = {
-            "item_index": source_idx,
-            "disk_ID": items.iloc[source_idx]["disk_ID"],
-            "cluster_index": items.iloc[source_idx]["cluster_index"],
-            "description": items.iloc[source_idx]["description"],
-            "neighbor_count": len(semantic_similarities),
-            "mean_text_similarity": average_or_nan(semantic_similarities),
-        }
-        for output_column in pair_values:
-            row[output_column] = average_or_nan(pair_values[output_column])
-        rows.append(row)
+        for output_column, channel_name, _ in PAIR_TRACE_METRICS:
+            distance = calc_constrained_dtw_distance(
+                normalized_traces[channel_name][source_idx],
+                normalized_traces[channel_name][neighbor_idx],
+                window_size=dtw_window,
+            )
+            pair_values[output_column].append(distance)
 
+    row = {
+        "item_index": source_idx,
+        "disk_ID": items.iloc[source_idx]["disk_ID"],
+        "cluster_index": items.iloc[source_idx]["cluster_index"],
+        "description": items.iloc[source_idx]["description"],
+        "neighbor_count": len(semantic_similarities),
+        "mean_text_similarity": average_or_nan(semantic_similarities),
+    }
+    for output_column in pair_values:
+        row[output_column] = average_or_nan(pair_values[output_column])
+    return row
+
+
+def run_pair_similarity_tasks(
+    items: pd.DataFrame,
+    metric_values: dict[str, np.ndarray],
+    normalized_traces: dict[str, np.ndarray],
+    tasks,
+    total: int,
+    dtw_window: int,
+    pair_workers: int,
+    desc: str,
+) -> list[dict[str, object]]:
+    if pair_workers < 1:
+        raise ValueError(f"pair_workers must be at least 1, got {pair_workers}")
+
+    if pair_workers == 1:
+        return [
+            pair_similarity_row(items, metric_values, normalized_traces, source_idx, neighbors, dtw_window)
+            for source_idx, neighbors in tqdm(tasks, total=total, desc=desc)
+        ]
+
+    worker_count = min(pair_workers, max(1, total))
+    chunksize = max(1, total // (worker_count * 8))
+    context_name = "fork" if sys.platform != "win32" else None
+    mp_context = multiprocessing.get_context(context_name) if context_name else multiprocessing.get_context()
+    with concurrent.futures.ProcessPoolExecutor(
+        max_workers=worker_count,
+        mp_context=mp_context,
+        initializer=init_pair_similarity_worker,
+        initargs=(items, metric_values, normalized_traces, dtw_window),
+    ) as executor:
+        return list(
+            tqdm(
+                executor.map(pair_similarity_worker, tasks, chunksize=chunksize),
+                total=total,
+                desc=desc,
+            )
+        )
+
+
+def topk_pair_similarity_summary(
+    items: pd.DataFrame,
+    traces: np.ndarray,
+    labels: np.ndarray,
+    distances: np.ndarray,
+    text_threshold: float,
+    dtw_window: int,
+    pair_workers: int = 1,
+) -> pd.DataFrame:
+    metric_values, normalized_traces = build_pair_similarity_inputs(items, traces)
+
+    def tasks():
+        item_count = len(items)
+        for source_idx, neighbor_row in enumerate(labels):
+            neighbors = []
+            for neighbor_idx, distance in zip(neighbor_row, distances[source_idx]):
+                neighbor_idx = int(neighbor_idx)
+                if neighbor_idx == source_idx or neighbor_idx < 0 or neighbor_idx >= item_count:
+                    continue
+                semantic_similarity = 1.0 - float(distance)
+                if semantic_similarity < text_threshold:
+                    continue
+                neighbors.append((neighbor_idx, semantic_similarity))
+            yield source_idx, neighbors
+
+    rows = run_pair_similarity_tasks(
+        items,
+        metric_values,
+        normalized_traces,
+        tasks(),
+        total=len(labels),
+        dtw_window=dtw_window,
+        pair_workers=pair_workers,
+        desc="Top-k pair similarity",
+    )
     return pd.DataFrame(rows)
 
 
-def plot_topk_pair_similarity(summary: pd.DataFrame, output_dir: Path) -> None:
+def random_pair_similarity_summary(
+    items: pd.DataFrame,
+    traces: np.ndarray,
+    embeddings: np.ndarray,
+    sample_k: int,
+    dtw_window: int,
+    rng: random.Random,
+    pair_workers: int = 1,
+) -> pd.DataFrame:
+    if sample_k < 0:
+        raise ValueError(f"sample_k must be non-negative, got {sample_k}")
+
+    embeddings = np.asarray(embeddings, dtype=np.float32)
+    if len(embeddings) != len(items):
+        raise ValueError(f"embeddings length {len(embeddings)} does not match items length {len(items)}")
+
+    metric_values, normalized_traces = build_pair_similarity_inputs(items, traces)
+    item_count = len(items)
+
+    def tasks():
+        for source_idx in range(item_count):
+            sample_size = min(sample_k, max(0, item_count - 1))
+            sampled_positions = rng.sample(range(item_count - 1), sample_size) if sample_size else []
+            neighbor_indices = [
+                sampled_idx if sampled_idx < source_idx else sampled_idx + 1
+                for sampled_idx in sampled_positions
+            ]
+            neighbors = [
+                (neighbor_idx, float(np.dot(embeddings[source_idx], embeddings[neighbor_idx])))
+                for neighbor_idx in neighbor_indices
+            ]
+            yield source_idx, neighbors
+
+    rows = run_pair_similarity_tasks(
+        items,
+        metric_values,
+        normalized_traces,
+        tasks(),
+        total=item_count,
+        dtw_window=dtw_window,
+        pair_workers=pair_workers,
+        desc="Random pair similarity",
+    )
+    return pd.DataFrame(rows)
+
+
+def plot_pair_similarity_summary(
+    summary: pd.DataFrame,
+    output_dir: Path,
+    output_filename,
+    empty_message: str,
+    x_label: str,
+    title_prefix: str,
+) -> None:
     if summary.empty:
-        LOGGER.warning("no top-k pair summary to visualize")
+        LOGGER.warning(empty_message)
         return
 
     for column, y_label, filename in PAIR_PLOT_SPECS:
@@ -282,26 +463,49 @@ def plot_topk_pair_similarity(summary: pd.DataFrame, output_dir: Path) -> None:
             continue
 
         plot_summary = summary[valid]
-        sizes = 18 + 8 * np.sqrt(plot_summary["neighbor_count"].astype(float).clip(lower=1))
+        sizes = 1 + 0.5 * np.sqrt(plot_summary["neighbor_count"].astype(float).clip(lower=1))
         fig, ax = plt.subplots(figsize=(10, 7))
-        scatter = ax.scatter(
+        ax.scatter(
             plot_summary["mean_text_similarity"],
             values[valid],
             s=sizes,
-            c=plot_summary["neighbor_count"],
-            cmap="viridis",
-            alpha=0.72,
-            edgecolors="black",
-            linewidths=0.25,
+            c="#eb6262",
+            alpha=0.3,
+            linewidths=0,
         )
-        ax.set_xlabel("Mean semantic similarity to filtered top-k neighbors")
+        ax.set_xlabel(x_label)
         ax.set_ylabel(y_label)
-        ax.set_title(f"Top-k semantic neighbors vs {y_label}")
+        ax.set_title(f"{title_prefix} vs {y_label}")
+        if column.endswith("_similarity"):
+            ax.set_ylim(0, 1)
+        elif column.endswith("_distance"):
+            ax.set_ylim(0, 70)
         ax.grid(alpha=0.25)
-        fig.colorbar(scatter, ax=ax, label="Filtered neighbor count")
         fig.tight_layout()
-        fig.savefig(output_dir / filename, dpi=180)
+        fig.savefig(output_dir / output_filename(filename), dpi=180)
         plt.close(fig)
+
+
+def plot_topk_pair_similarity(summary: pd.DataFrame, output_dir: Path) -> None:
+    plot_pair_similarity_summary(
+        summary,
+        output_dir,
+        output_filename=lambda filename: filename,
+        empty_message="no top-k pair summary to visualize",
+        x_label="Mean semantic similarity to filtered top-k neighbors",
+        title_prefix="Top-k semantic neighbors",
+    )
+
+
+def plot_random_pair_similarity(summary: pd.DataFrame, output_dir: Path) -> None:
+    plot_pair_similarity_summary(
+        summary,
+        output_dir,
+        output_filename=lambda filename: filename.replace("topk_", "random_", 1),
+        empty_message="no random pair summary to visualize",
+        x_label="Mean semantic similarity to random neighbors",
+        title_prefix="Random neighbors",
+    )
 
 
 def sample_members(members: list[int], max_samples: int, rng: random.Random) -> list[int]:
@@ -837,10 +1041,25 @@ def main() -> None:
         distances,
         text_threshold=args.text_threshold,
         dtw_window=args.dtw_window,
+        pair_workers=args.pair_workers,
     )
     summary_path = output_dir / "topk_item_similarity_summary.csv"
     summary.to_csv(summary_path, index=False)
     plot_topk_pair_similarity(summary, output_dir)
+
+    random_k = args.top_k if args.random_k is None else args.random_k
+    random_summary = random_pair_similarity_summary(
+        items,
+        traces,
+        embeddings,
+        sample_k=random_k,
+        dtw_window=args.dtw_window,
+        rng=rng,
+        pair_workers=args.pair_workers,
+    )
+    random_summary_path = output_dir / "random_item_similarity_summary.csv"
+    random_summary.to_csv(random_summary_path, index=False)
+    plot_random_pair_similarity(random_summary, output_dir)
     LOGGER.info("wrote results to %s", output_dir)
 
 
