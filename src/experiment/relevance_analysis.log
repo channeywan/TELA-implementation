@@ -1,0 +1,505 @@
+2026-06-08 05:27:25,655,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 05:32:32,507,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 05:36:55,807,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=1h and shift_timestamp=-24:
+2026-06-08 05:36:55,809,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.078276          0.085000
+business_type        0.032684          0.036450
+       vm_cpu        0.028389          0.026520
+    vm_memory        0.026557          0.031596
+    disk_type        0.011556          0.027931
+  volume_type        0.009683          0.009832
+  disk_if_VIP        0.007031          0.007300
+
+2026-06-08 05:36:56,760,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 05:41:22,907,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=1h and shift_timestamp=-12:
+2026-06-08 05:41:22,908,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.075693          0.082487
+business_type        0.033442          0.037395
+       vm_cpu        0.028100          0.025986
+    vm_memory        0.026648          0.029175
+  volume_type        0.010555          0.008522
+    disk_type        0.008105          0.025563
+  disk_if_VIP        0.007143          0.006084
+
+2026-06-08 05:41:23,907,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 05:45:50,617,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=1h and shift_timestamp=-6:
+2026-06-08 05:45:50,619,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.076725          0.080719
+business_type        0.032051          0.036435
+       vm_cpu        0.026775          0.024572
+    vm_memory        0.026012          0.028299
+  volume_type        0.009133          0.008223
+    disk_type        0.008515          0.025183
+  disk_if_VIP        0.007031          0.005558
+
+2026-06-08 05:45:51,603,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 05:50:16,413,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=1h and shift_timestamp=0:
+2026-06-08 05:50:16,414,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.074079          0.080340
+business_type        0.032383          0.035067
+       vm_cpu        0.028072          0.023971
+    vm_memory        0.028022          0.027300
+  volume_type        0.009808          0.008094
+    disk_type        0.008270          0.024223
+  disk_if_VIP        0.007047          0.005212
+
+2026-06-08 05:50:17,378,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 05:54:44,303,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=1h and shift_timestamp=6:
+2026-06-08 05:54:44,304,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.075991          0.078293
+business_type        0.031451          0.034059
+       vm_cpu        0.027229          0.023196
+    vm_memory        0.026670          0.027075
+    disk_type        0.010286          0.022605
+  volume_type        0.009761          0.007205
+  disk_if_VIP        0.007219          0.004977
+
+2026-06-08 05:54:45,309,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 05:59:13,963,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=1h and shift_timestamp=12:
+2026-06-08 05:59:13,965,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.073787          0.078502
+business_type        0.032040          0.033765
+       vm_cpu        0.028551          0.023854
+    vm_memory        0.026760          0.027702
+  volume_type        0.010153          0.008446
+    disk_type        0.009861          0.022712
+  disk_if_VIP        0.007025          0.004193
+
+2026-06-08 05:59:14,977,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 06:03:43,763,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=1h and shift_timestamp=24:
+2026-06-08 06:03:43,764,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.074083          0.078252
+business_type        0.030692          0.033370
+       vm_cpu        0.027239          0.024476
+    vm_memory        0.026642          0.028144
+    disk_type        0.010629          0.023391
+  volume_type        0.009279          0.009040
+  disk_if_VIP        0.006191          0.003820
+
+2026-06-08 06:03:44,780,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 06:08:09,123,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=2h and shift_timestamp=-24:
+2026-06-08 06:08:09,124,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.072229          0.080136
+business_type        0.030368          0.040273
+       vm_cpu        0.026970          0.026356
+    vm_memory        0.026375          0.029908
+  volume_type        0.011280          0.005341
+    disk_type        0.010860          0.023181
+  disk_if_VIP        0.009705          0.007911
+
+2026-06-08 06:08:10,173,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 06:12:34,436,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=2h and shift_timestamp=-12:
+2026-06-08 06:12:34,437,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.071751          0.079029
+business_type        0.030444          0.042778
+       vm_cpu        0.027699          0.028527
+    vm_memory        0.026282          0.033883
+  disk_if_VIP        0.009053          0.005384
+    disk_type        0.008422          0.023725
+  volume_type        0.007405          0.006075
+
+2026-06-08 06:12:35,445,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 06:16:59,444,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=2h and shift_timestamp=-6:
+2026-06-08 06:16:59,445,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.071155          0.073895
+business_type        0.031199          0.039456
+       vm_cpu        0.024846          0.022127
+    vm_memory        0.024285          0.027449
+  volume_type        0.009513          0.005703
+  disk_if_VIP        0.009021          0.005595
+    disk_type        0.006848          0.021654
+
+2026-06-08 06:17:00,451,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 06:21:24,794,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=2h and shift_timestamp=0:
+2026-06-08 06:21:24,795,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.066614          0.075563
+business_type        0.031213          0.037574
+    vm_memory        0.025799          0.028376
+       vm_cpu        0.024721          0.024160
+  volume_type        0.010372          0.005560
+  disk_if_VIP        0.009044          0.005597
+    disk_type        0.008199          0.023191
+
+2026-06-08 06:21:25,786,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 06:25:52,063,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=2h and shift_timestamp=6:
+2026-06-08 06:25:52,064,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.064486          0.072305
+business_type        0.029199          0.036464
+    vm_memory        0.025125          0.028640
+       vm_cpu        0.024989          0.024597
+    disk_type        0.008367          0.023806
+  volume_type        0.008087          0.005969
+  disk_if_VIP        0.008074          0.008247
+
+2026-06-08 06:25:53,079,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 06:30:17,885,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=2h and shift_timestamp=12:
+2026-06-08 06:30:17,886,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.067014          0.074202
+business_type        0.030657          0.040013
+       vm_cpu        0.028727          0.028073
+    vm_memory        0.026998          0.033976
+    disk_type        0.010080          0.021541
+  volume_type        0.007947          0.005917
+  disk_if_VIP        0.007860          0.004690
+
+2026-06-08 06:30:18,895,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 06:34:41,711,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=2h and shift_timestamp=24:
+2026-06-08 06:34:41,712,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.064444          0.072432
+business_type        0.029723          0.038809
+    vm_memory        0.022174          0.030140
+       vm_cpu        0.021395          0.024949
+    disk_type        0.009719          0.023851
+  disk_if_VIP        0.008377          0.004507
+  volume_type        0.007789          0.006916
+
+2026-06-08 06:34:42,748,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 06:39:04,168,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=3h and shift_timestamp=-24:
+2026-06-08 06:39:04,169,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.065351          0.080468
+business_type        0.029357          0.042203
+    vm_memory        0.024742          0.031827
+       vm_cpu        0.022602          0.027048
+    disk_type        0.013475          0.026981
+  disk_if_VIP        0.011856          0.007335
+  volume_type        0.007388          0.007582
+
+2026-06-08 06:39:05,166,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 06:43:27,139,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=3h and shift_timestamp=-12:
+2026-06-08 06:43:27,140,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.064123          0.075711
+business_type        0.028337          0.040208
+    vm_memory        0.024141          0.030259
+       vm_cpu        0.022766          0.025782
+    disk_type        0.008934          0.022674
+  volume_type        0.008490          0.006650
+  disk_if_VIP        0.006843          0.006642
+
+2026-06-08 06:43:28,147,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 06:47:51,531,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=3h and shift_timestamp=-6:
+2026-06-08 06:47:51,532,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.065491          0.069523
+business_type        0.025740          0.038954
+    vm_memory        0.021945          0.027065
+       vm_cpu        0.018497          0.023099
+    disk_type        0.008595          0.023128
+  disk_if_VIP        0.007734          0.006304
+  volume_type        0.006874          0.006135
+
+2026-06-08 06:47:52,544,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 06:52:16,388,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=3h and shift_timestamp=0:
+2026-06-08 06:52:16,389,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.062142          0.068546
+business_type        0.029314          0.038977
+    vm_memory        0.024742          0.025427
+       vm_cpu        0.024351          0.023308
+  volume_type        0.009664          0.007249
+  disk_if_VIP        0.009142          0.007472
+    disk_type        0.008567          0.026105
+
+2026-06-08 06:52:17,388,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 06:56:40,642,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=3h and shift_timestamp=6:
+2026-06-08 06:56:40,643,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.060445          0.070366
+business_type        0.027889          0.039637
+    vm_memory        0.024123          0.028561
+       vm_cpu        0.023896          0.025865
+  disk_if_VIP        0.010819          0.007885
+    disk_type        0.008615          0.028147
+  volume_type        0.007232          0.007636
+
+2026-06-08 06:56:41,641,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 07:01:04,700,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=3h and shift_timestamp=12:
+2026-06-08 07:01:04,702,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.059108          0.072646
+business_type        0.030271          0.041319
+    vm_memory        0.024812          0.034976
+       vm_cpu        0.023947          0.029270
+    disk_type        0.010299          0.027058
+  disk_if_VIP        0.010102          0.005848
+  volume_type        0.006960          0.008979
+
+2026-06-08 07:01:05,702,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 07:05:29,143,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=3h and shift_timestamp=24:
+2026-06-08 07:05:29,144,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.058347          0.072971
+business_type        0.029529          0.038843
+       vm_cpu        0.022312          0.025329
+    vm_memory        0.021171          0.030171
+    disk_type        0.011330          0.022550
+  volume_type        0.007619          0.007431
+  disk_if_VIP        0.005823          0.004813
+
+2026-06-08 07:05:30,130,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 07:09:53,735,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=4h and shift_timestamp=-24:
+2026-06-08 07:09:53,736,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.061644          0.067291
+business_type        0.030609          0.039733
+    vm_memory        0.026674          0.024637
+       vm_cpu        0.023309          0.023446
+    disk_type        0.012954          0.026866
+  disk_if_VIP        0.010141          0.009542
+  volume_type        0.005794          0.004465
+
+2026-06-08 07:09:54,776,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 07:14:17,187,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=4h and shift_timestamp=-12:
+2026-06-08 07:14:17,188,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.063444          0.069787
+business_type        0.028202          0.039142
+    vm_memory        0.021456          0.026606
+       vm_cpu        0.018925          0.021746
+    disk_type        0.011347          0.029193
+  volume_type        0.007474          0.005140
+  disk_if_VIP        0.007021          0.009557
+
+2026-06-08 07:14:18,200,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 07:18:38,898,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=4h and shift_timestamp=-6:
+2026-06-08 07:18:38,900,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.062080          0.072903
+business_type        0.027082          0.042784
+    vm_memory        0.020461          0.033780
+       vm_cpu        0.019330          0.025601
+  disk_if_VIP        0.009924          0.007232
+  volume_type        0.009665          0.006571
+    disk_type        0.009554          0.026941
+
+2026-06-08 07:18:39,890,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 07:23:00,804,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=4h and shift_timestamp=0:
+2026-06-08 07:23:00,805,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.057239          0.074461
+business_type        0.027979          0.040454
+    vm_memory        0.024839          0.033874
+       vm_cpu        0.023245          0.028858
+  disk_if_VIP        0.010985          0.007536
+  volume_type        0.009789          0.007598
+    disk_type        0.007926          0.025464
+
+2026-06-08 07:23:01,826,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 07:27:22,595,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=4h and shift_timestamp=6:
+2026-06-08 07:27:22,596,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.052862          0.068470
+business_type        0.027038          0.039730
+    vm_memory        0.024756          0.031737
+       vm_cpu        0.023114          0.027738
+  disk_if_VIP        0.010036          0.010350
+    disk_type        0.009066          0.022775
+  volume_type        0.006925          0.009185
+
+2026-06-08 07:27:23,601,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 07:31:42,865,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=4h and shift_timestamp=12:
+2026-06-08 07:31:42,866,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.053811          0.064546
+business_type        0.029527          0.041708
+    vm_memory        0.025152          0.032774
+       vm_cpu        0.024240          0.028650
+    disk_type        0.009672          0.024764
+  disk_if_VIP        0.009177          0.008556
+  volume_type        0.005630          0.010204
+
+2026-06-08 07:31:43,909,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 07:36:03,727,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=4h and shift_timestamp=24:
+2026-06-08 07:36:03,728,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.054076          0.061395
+business_type        0.031514          0.037133
+       vm_cpu        0.023126          0.021903
+    vm_memory        0.021443          0.024681
+    disk_type        0.011076          0.026385
+  disk_if_VIP        0.008330          0.006596
+  volume_type        0.005811          0.006377
+
+2026-06-08 07:36:04,699,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 07:40:23,073,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=6h and shift_timestamp=-24:
+2026-06-08 07:40:23,074,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.051770          0.063133
+business_type        0.024704          0.039669
+    vm_memory        0.022940          0.026488
+       vm_cpu        0.018811          0.023287
+    disk_type        0.010007          0.027591
+  disk_if_VIP        0.008462          0.008689
+  volume_type        0.003746          0.005051
+
+2026-06-08 07:40:24,101,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 07:44:41,904,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=6h and shift_timestamp=-12:
+2026-06-08 07:44:41,905,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.053836          0.062338
+business_type        0.023573          0.042960
+    vm_memory        0.020919          0.030215
+       vm_cpu        0.017631          0.026082
+    disk_type        0.009666          0.025301
+  disk_if_VIP        0.008746          0.009414
+  volume_type        0.005294          0.003069
+
+2026-06-08 07:44:42,891,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 07:49:00,831,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=6h and shift_timestamp=-6:
+2026-06-08 07:49:00,832,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.052073          0.062750
+business_type        0.022439          0.042116
+    vm_memory        0.017266          0.031872
+       vm_cpu        0.014355          0.026317
+    disk_type        0.010779          0.022888
+  disk_if_VIP        0.009531          0.009203
+  volume_type        0.006598          0.002287
+
+2026-06-08 07:49:01,868,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 07:53:19,949,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=6h and shift_timestamp=0:
+2026-06-08 07:53:19,950,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.052400          0.061355
+business_type        0.026785          0.036555
+    vm_memory        0.019336          0.029178
+       vm_cpu        0.016471          0.025428
+  disk_if_VIP        0.010220          0.008711
+    disk_type        0.009685          0.023075
+  volume_type        0.008493          0.002293
+
+2026-06-08 07:53:20,935,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 07:57:39,249,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=6h and shift_timestamp=6:
+2026-06-08 07:57:39,251,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.048452          0.062924
+business_type        0.026583          0.038071
+    vm_memory        0.018375          0.024705
+       vm_cpu        0.015969          0.021313
+    disk_type        0.010291          0.022448
+  disk_if_VIP        0.009789          0.008427
+  volume_type        0.007998          0.003228
+
+2026-06-08 07:57:41,362,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 08:01:56,803,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=6h and shift_timestamp=12:
+2026-06-08 08:01:56,804,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.048436          0.063326
+business_type        0.027874          0.040888
+    vm_memory        0.019665          0.025827
+       vm_cpu        0.018483          0.020819
+    disk_type        0.009752          0.018478
+  disk_if_VIP        0.007876          0.002910
+  volume_type        0.007294          0.006793
+
+2026-06-08 08:01:57,778,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 08:06:15,825,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=6h and shift_timestamp=24:
+2026-06-08 08:06:15,826,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.043725          0.055987
+business_type        0.026907          0.031844
+       vm_cpu        0.021968          0.017617
+    vm_memory        0.020665          0.023089
+    disk_type        0.009651          0.012795
+  disk_if_VIP        0.006272          0.003023
+  volume_type        0.004774          0.006981
+
+2026-06-08 08:06:16,788,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 08:10:29,962,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=12h and shift_timestamp=-24:
+2026-06-08 08:10:29,963,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.028362          0.038466
+business_type        0.016322          0.020428
+    disk_type        0.011272          0.002348
+  disk_if_VIP        0.010415          0.000578
+    vm_memory        0.010334          0.011051
+       vm_cpu        0.008028          0.014009
+  volume_type        0.002265          0.008873
+
+2026-06-08 08:10:30,942,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 08:14:45,462,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=12h and shift_timestamp=-12:
+2026-06-08 08:14:45,463,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.031290          0.041879
+business_type        0.018258          0.023170
+    disk_type        0.017874          0.003988
+    vm_memory        0.011845          0.009721
+       vm_cpu        0.009072          0.012127
+  disk_if_VIP        0.007545          0.000463
+  volume_type        0.002750          0.008966
+
+2026-06-08 08:14:46,478,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 08:19:01,186,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=12h and shift_timestamp=-6:
+2026-06-08 08:19:01,187,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.031733          0.042168
+    disk_type        0.022281          0.005443
+business_type        0.017546          0.022265
+    vm_memory        0.013081          0.010415
+       vm_cpu        0.010699          0.012063
+  disk_if_VIP        0.007304          0.000804
+  volume_type        0.003223          0.006988
+
+2026-06-08 08:19:02,179,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 08:23:17,181,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=12h and shift_timestamp=0:
+2026-06-08 08:23:17,182,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.031671          0.040815
+business_type        0.025763          0.027182
+    disk_type        0.018752          0.004006
+    vm_memory        0.016239          0.009919
+       vm_cpu        0.015581          0.014074
+  disk_if_VIP        0.006028          0.000791
+  volume_type        0.003540          0.006713
+
+2026-06-08 08:23:18,250,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 08:27:32,473,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=12h and shift_timestamp=6:
+2026-06-08 08:27:32,474,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.030789          0.039733
+business_type        0.025383          0.027926
+    disk_type        0.019990          0.004380
+    vm_memory        0.014866          0.009328
+       vm_cpu        0.013856          0.012874
+  disk_if_VIP        0.005677          0.000501
+  volume_type        0.002956          0.007108
+
+2026-06-08 08:27:34,546,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 08:31:45,351,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=12h and shift_timestamp=12:
+2026-06-08 08:31:45,352,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.030416          0.037646
+business_type        0.026774          0.027965
+    disk_type        0.017209          0.004916
+    vm_memory        0.014555          0.011400
+       vm_cpu        0.013730          0.013579
+  disk_if_VIP        0.004260          0.000312
+  volume_type        0.002845          0.005495
+
+2026-06-08 08:31:46,325,File "/data/tidal_info/tidal/src/data/loader.py", line 65, total loaded 33079 disks
+2026-06-08 08:35:59,012,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 160, NMI Scores for features with window_length=12h and shift_timestamp=24:
+2026-06-08 08:35:59,013,File "/data/tidal_info/tidal/src/experiment/feature_select_scale_predict.py", line 161, 
+      Feature  peak_NMI_Score  valley_NMI_Score
+disk_capacity        0.028008          0.035909
+business_type        0.025196          0.027430
+    disk_type        0.014260          0.004572
+    vm_memory        0.013537          0.012204
+       vm_cpu        0.012818          0.012689
+  disk_if_VIP        0.004856          0.000255
+  volume_type        0.003512          0.006352
+

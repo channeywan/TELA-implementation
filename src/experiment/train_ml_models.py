@@ -1,7 +1,6 @@
 import sys
 from pathlib import Path
 import logging
-from data.peak_hour_analyze import peak_hour_frequency
 import matplotlib.pyplot as plt
 from algorithms.TIDAL import TIDAL
 from data.loader import DiskDataLoader

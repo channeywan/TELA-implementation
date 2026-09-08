@@ -42,17 +42,24 @@ class BaseAlgorithm(ABC):
         self.place_items_number_list = []
         self.start_time = None
         self.end_time = None
+        self.random_state=42
     def run(self) -> None:
         """运行算法的主流程"""
         for episode in range(ModelConfig.EPISODES):
             logger.info(f"Episode {episode+1}/{ModelConfig.EPISODES}")
-            # 加载和预处理数据（子类实现）
+            self._sample_items()
             items = self.load_and_preprocess_items()
-
-            # 放置云盘
             self.place_item(items)
             self.end_time = time.perf_counter()
         logger.info(f"Algorithm {self.algorithm_name} running time: {self.end_time - self.start_time} seconds")
+    def _sample_items(self):
+        disk_number = DataConfig.DISK_NUMBER
+        if disk_number > len(self.test_items):
+            disk_number = len(self.test_items)
+        available_items = self.test_items.sample(
+            n=disk_number, replace=False, random_state=42)
+        self.test_items = available_items
+        return 
     @abstractmethod
     def load_and_preprocess_items(self):
         """加载和预处理数据（子类实现）"""
@@ -69,13 +76,9 @@ class BaseAlgorithm(ABC):
 
     def place_item(self, items: pd.DataFrame):
         """放置云盘的通用流程"""
-        disk_number = DataConfig.DISK_NUMBER
-        if disk_number > len(items):
-            disk_number = len(items)
         items_placed = 0
-        available_items = items.sample(
-            n=disk_number, replace=False, random_state=42)
-        for item in available_items.itertuples(index=False):
+        logger.info(f"Placing {len(items)} items")
+        for item in items.itertuples(index=False):
         # for _, item in tqdm(available_items.iterrows(), total=len(available_items), desc="Placing items"):
             self.current_time += 1
             items_placed += 1
@@ -139,7 +142,6 @@ class BaseAlgorithm(ABC):
         disk_capacity = item.disk_capacity
         # 更新资源分配
         self.warehouses_resource_allocated[selected_warehouse][0] += item.disk_capacity
-
         disk_trace_bandwidth = self.disks_trace[cluster_index][disk_ID]
         first_day_line = self._iterate_first_day(
             disk_trace_bandwidth["timestamp"])
@@ -188,7 +190,6 @@ class BaseAlgorithm(ABC):
                     self.violation_time_queues[warehouse].popleft()
                 if len(self.violation_time_queues[warehouse]) >= DataConfig.MAX_VIOLATION_OCCURRENCE:
                     self.warehouses_cannot_use_by_monitor[warehouse] = 1
-
                 self.violation_time_queues[warehouse].append(
                     self.current_time)
 
@@ -204,7 +205,6 @@ class BaseAlgorithm(ABC):
         items = items.copy()
         items["disk_type"] = items["disk_type"].map(type_mapping)
         return items
-
     def _iterate_first_day(self, timestamps) -> int:
         """
         计算第一周第一天的行数

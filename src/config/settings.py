@@ -89,7 +89,7 @@ class DataConfig:
     RESERVATION_RATE_FOR_MONITOR = 0.8
     WINDOWS_LENGTH_IN_ONE_DAY = [
         "5min",  "30min", "1h","2h" ,"3h", "4h", "6h", "8h"]
-    TRACE_VECTOR_INTERVAL = 6
+    TRACE_VECTOR_INTERVAL = 12
     BUSINESS_TYPE_LIST = ["game-service", "office-system", "gov-public-service", "corp-website-portal", "ecommerce-retail", "local-service-delivery", "media-video-streaming", "media-news-portal", "finance-payment", "data-collection-delivery", "ai-machine-learning", "dev-test-env", "education-learning", "community-social-forum",
                           "compute-simulation", "personal-use", "iot-saas-platform", "logistics-mobility", "travel-hospitality", "infra-node", "infra-coordination", "infra-database", "infra-message-queue", "infra-cloud-function", "infra-jumpbox", "infra-cache", "infra-logging-monitoring", "generic-autoscaling", "generic-unknown"]
 

@@ -14,7 +14,7 @@ from typing import List, Dict, Any, Optional, Tuple
 from collections import deque
 import pandas as pd
 import joblib
-from .base_algorithm import BaseAlgorithm
+from .base_algorithm_cpu import BaseAlgorithm
 import time
 logger = logging.getLogger(__name__)
 

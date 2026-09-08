@@ -10,6 +10,7 @@ import logging
 import numpy as np
 import matplotlib
 import pandas as pd
+import matplotlib.dates as mdates
 from data.loader import DiskDataLoader
 from data.utils import get_circular_trace, iterate_first_day
 from tqdm import tqdm
@@ -375,7 +376,75 @@ class TelaPlotter(BasePlotter):
 class MotivationPlotter(BasePlotter):
     def __init__(self):
         super().__init__()
+    def plot_figure_1_test(self, save_dir: str,trace_vector_df:pd.DataFrame,business_type:str):
+        plt.figure(figsize=(12, 6))  
+        trace_vector_df.T.plot(ax=plt.gca(),legend=True)
+        plt.xlabel('Hour')
+        plt.title(f'{business_type} Trace Vector')
+        plt.legend(title="Cluster_DiskID", bbox_to_anchor=(1.01, 1), loc='upper left')
+        plt.savefig(os.path.join(save_dir, f'figure_1_{business_type}.png'), bbox_inches='tight')
+        logger.info(
+            f"figure_1_{business_type}.png saved to {os.path.join(save_dir, f'figure_1_{business_type}.png')}")
+        plt.close()
+    def plot_figure_1a(self, save_dir: str,trace_vector_df_1:pd.DataFrame,trace_vector_df_2:pd.DataFrame):
+        fig, ax = plt.subplots(figsize=(10, 5), dpi=150)
+        trace_vector_df_2.T.plot(ax=ax,legend=False,linewidth=1.5,color="#9e9e9e",alpha=0.7)
+        trace_vector_df_1.T.plot(ax=ax,legend=False,linewidth=2.2)
+        ax.tick_params(axis='x', labelsize=16)
+        ax.set_yticks([0,0.2,0.4, 0.6, 0.8])
+        ax.set_yticklabels(['0', '0.2', '0.4', '0.6', '0.8'], fontsize=18)
+        ax.set_ylim(0, 1)
+        ax.tick_params(axis='both', direction='out', length=5, width=1, pad=8)
+        for axis in ['top', 'bottom', 'left', 'right']:
+            ax.spines[axis].set_linewidth(2.5)
+        ax.set_xlabel('Time (Hour)', fontsize=20, fontweight='bold')
+        ax.set_ylabel('Normalized Throughput', fontsize=20, fontweight='bold')
+        plt.subplots_adjust(top=0.75, bottom=0.2, left=0.15, right=0.95)
+        plt.savefig(os.path.join(save_dir, 'figure_1.png'), bbox_inches='tight')
+        logger.info(
+            f"figure_1.pdf saved to {os.path.join(save_dir, 'figure_1.png')}")
+        plt.close(fig)
+    def plot_figure_1b(self, save_dir: str,trace_vector_df_game:pd.DataFrame,trace_vector_df_education:pd.DataFrame,trace_vector_df_office:pd.DataFrame):
+        df_office = pd.DataFrame(trace_vector_df_office.tolist())
+        df_game = pd.DataFrame(trace_vector_df_game.tolist())
+        df_education = pd.DataFrame(trace_vector_df_education.tolist())
+        df_office['source'] = 'Office'
+        df_game['source'] = 'Game'
+        df_education['source'] = 'Education'
+        df_all = pd.concat([df_office, df_game, df_education], ignore_index=True)
+        df_shuffled = df_all.sample(frac=1, random_state=42).reset_index(drop=True)
+        x_axis = np.arange(24)
 
+        # 4. 定义颜色映射字典，使用你指定的颜色
+        color_map = {
+            'Office': '#697982',
+            'Game': '#FA6D1D',
+            'Education': '#0088FE'
+        }
+
+        fig, ax = plt.subplots(figsize=(10, 5), dpi=150)
+
+        for index, row in df_shuffled.iterrows():
+            label = row['source']
+            color = color_map[label]
+            y_values = row.drop('source').values
+            ax.plot(x_axis, y_values, color=color, linewidth=0.8, alpha=0.7)
+        # custom_lines = [Line2D([0], [0], color=color_map[key], lw=2) for key in color_map.keys()]
+        # ax.legend(custom_lines, color_map.keys(), title="Business Type", fontsize=12, loc='upper right')
+        ax.tick_params(axis='both', direction='out', length=5, width=1, pad=8,labelsize=16)
+        for axis in ['top', 'bottom', 'left', 'right']:
+            ax.spines[axis].set_linewidth(2.5)
+
+        ax.set_xlabel('Time (Hour)', fontsize=20, fontweight='bold')
+        ax.set_ylabel('Normalized Throughput', fontsize=20, fontweight='bold')
+        plt.subplots_adjust(top=0.75, bottom=0.2, left=0.15, right=0.95)
+
+        # 保存文件与日志 (顺手修正了原先 logger 里的后缀错误)
+        save_path = os.path.join(save_dir, 'figure_1b.png')
+        plt.savefig(save_path, bbox_inches='tight')
+        logger.info(f"figure_1b.png saved to {save_path}")
+
+        plt.close(fig)
     def plot_figure_2a(self,  save_dir: str):
         frequently_peak_hours_ratio = np.loadtxt(os.path.join(
             DirConfig.TEMP_DIR, 'peak_valley_analyze', 'frequently_peak_hours_ratio.txt'), delimiter=',')
@@ -700,7 +769,6 @@ class MotivationPlotter(BasePlotter):
                     bbox_inches='tight')
         logger.info(
             f"figure_4b.png saved to {os.path.join(save_dir, f'figure_4b.pdf')}")
-
 
 class EvaluationPlotter(BasePlotter):
     def __init__(self):
@@ -1448,6 +1516,7 @@ class EvaluationPlotter(BasePlotter):
         logger.info(
             f"figure_12.svg saved to {os.path.join(save_dir, f'figure_12.svg')}")
         plt.close()
+
 
 
 class DiskPlotter(BasePlotter):

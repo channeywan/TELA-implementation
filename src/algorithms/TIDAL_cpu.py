@@ -7,6 +7,7 @@ from .base_algorithm_cpu import BaseAlgorithm
 from config.settings import DataConfig, ModelConfig, DirConfig, WarehouseConfig
 from data.utils import get_circular_trace as get_circular_trace_util
 from data.utils import iterate_first_day as iterate_first_day_util
+from data.utils import inject_hashcode
 from visualization.plotter import TelaPlotter
 import logging
 import torch
@@ -18,6 +19,7 @@ from xgboost import XGBRegressor
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.preprocessing import OrdinalEncoder
 import lightgbm as lgb
+import uuid
 logger = logging.getLogger(__name__)
 import time
 
@@ -41,7 +43,8 @@ class TIDAL(BaseAlgorithm):
                               "disk_type", "volume_type", "business_type"]
         self.features = ["disk_capacity", "vm_cpu",
                          "vm_memory", "recent_history_bandwidth_memory"]
-        self.device = torch.device("cpu") # 既然确定只用 CPU，直接写死
+        self.device = torch.device("cpu") 
+        self.hashcode_ratio=0
         self._init_bert_model()
     def _init_bert_model(self):
         model_path = os.path.join(
@@ -66,7 +69,7 @@ class TIDAL(BaseAlgorithm):
             disk_pre_trace_vector[:, np.newaxis]
         after_placed_bandwidth_util = after_placed_bandwidth / \
             self.warehouses_max[:, 1]
-        if item.pre_business_type == "generic-unknown":
+        if item.pre_business_type == "generic-unknown" or item.pre_business_type == "infra-node":
             combined_mask = capacity_mask
             if not combined_mask.any():
                 combined_mask = np.ones_like(capacity_mask, dtype=bool)
@@ -95,10 +98,12 @@ class TIDAL(BaseAlgorithm):
         return selected_warehouse
 
     def predict(self, items: pd.DataFrame):
-        items = self.predict_business_type(items)
+        items = self.predict_business_type_cache(items)
         return self.predict_disk_trace_vector(items)
 
-    def predict_business_type(self, items: pd.DataFrame):
+    def predict_business_type_cache(self, items: pd.DataFrame):
+        if self.hashcode_ratio > 0:
+            items=inject_hashcode(items, self.hashcode_ratio,self.random_state).copy()
         items["disk_name"]=items["disk_name"].astype(str)
         items["50percent_disk_name"]=items["disk_name"].apply(lambda x: x[:int(len(x) * 0.2)])
         items["cache_key"]=items["project_name"]+"_"+items["vm_name"]+"_"+items["50percent_disk_name"]
@@ -125,8 +130,33 @@ class TIDAL(BaseAlgorithm):
         bert_end_time = time.perf_counter()
         logger.info(f"BERT predict business type time: {bert_end_time - bert_begin_time} seconds")
         cache_items["pre_business_type"] = results
-        return pd.merge(items, cache_items, on="cache_key", how="left")
-
+        final_items=pd.merge(items, cache_items, on="cache_key", how="left")
+        return final_items
+    def predict_business_type(self, items: pd.DataFrame):
+        if self.hashcode_ratio > 0:
+            items=inject_hashcode(items, self.hashcode_ratio,self.random_state).copy()
+        bert_begin_time = time.perf_counter()
+        batch_size = 32
+        results = []
+        descriptions = items["description"].tolist()
+        with torch.no_grad():
+            for i in range(0, len(items), batch_size):
+                batch_text = descriptions[i:i+batch_size]
+                inputs = self.tokenizer(batch_text, return_tensors="pt",
+                                padding="longest", truncation=True, max_length=128).to(self.device)
+                logits = self.model_bert(**inputs).logits
+                probs = F.softmax(logits, dim=-1)
+                max_probs, pred_ids = torch.max(probs, dim=-1)
+                batch_confs = max_probs.detach().numpy() 
+                batch_ids = pred_ids.detach().numpy()
+                unknown_mask = batch_confs < self.unknown_threshold
+                batch_labels = np.array([self.id2label[pid] for pid in batch_ids],dtype=object)
+                batch_labels[unknown_mask] = "generic-unknown"
+                results.extend(batch_labels)
+        bert_end_time = time.perf_counter()
+        logger.info(f"BERT predict business type time: {bert_end_time - bert_begin_time} seconds")
+        items["pre_business_type"] = results
+        return items.copy()
 
     def predict_disk_trace_vector(self, items: pd.DataFrame):
         trace_vector = pd.read_csv(os.path.join(
@@ -159,7 +189,7 @@ class TIDAL(BaseAlgorithm):
         return ml_model
 
     def additional_state_update(self, selected_warehouse: int, item: pd.Series) -> None:
-        if item.pre_business_type == "generic-unknown":
+        if item.pre_business_type == "generic-unknown" or item.pre_business_type == "infra-node":
             self.general_warehouse_capacity[selected_warehouse] += item.disk_capacity
         else:
             self.warehouse_trace_vector[:,

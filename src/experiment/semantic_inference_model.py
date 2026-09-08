@@ -3,7 +3,9 @@ import seaborn as sns
 import logging
 import sys
 import os
+import uuid
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent.parent))
 from config.settings import DataConfig, DirConfig
 from data.loader import DiskDataLoader
 from visualization.plotter import TelaPlotter
@@ -17,7 +19,6 @@ from transformers import AutoModelForSequenceClassification, AutoTokenizer
 import torch
 import torch.nn.functional as F
 import time
-sys.path.insert(0, str(Path(__file__).parent))
 logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.INFO)
 # vm_type:['S5' 'S6' nan 'SA3' 'C6' 'SA2' 'TS5' 'MA2' 'IT5' 'MA3' 'GN7' 'GN10X' 'D3' 'C5' 'S4' 'M5' 'M6' 'GN10Xp' 'GN7vw' 'S5se' 'BC1']
@@ -122,7 +123,7 @@ def plot_error_heatmaps(report_df, model_name, min_error_count=0):
     plt.tight_layout()
     plt.savefig(os.path.join(DirConfig.TEMP_DIR,
                 model_name, "error_heatmaps.png"))
-if __name__ == "__main__":
+def all_bert_models_performance():
     model_name_list = ["bert-base-chinese", "distilbert-base-multilingual-cased", "Midsummra/CNMBert", "xlm-roberta-base",
                        "uer/chinese_roberta_L-2_H-128", "alibaba-pai/pai-bert-tiny-zh", "google/mobilebert-uncased",
                        "hfl/minirbt-h288", "hfl/rbt3", "hfl/rbtl3"]
@@ -149,3 +150,21 @@ if __name__ == "__main__":
         with open(os.path.join(DirConfig.TIDAL_DIR, f"distill_models_performance.csv"), "a") as f:
             f.write(
                 f"{model_name}: best_threshold: {best_threshold}, best_f1_macro: {best_f1_macro}, best_acc: {best_acc}\n")
+
+if __name__ == "__main__":
+    model_distill=UnifiedTransformerModel(model_name="distilbert-base-multilingual-cased_260405")
+    selected_items = DiskDataLoader().load_selected_items()
+    train_items, test_items = train_test_split(
+        selected_items, test_size=0.3, random_state=42)
+    df_hashcode = test_items.copy()
+    total_samples = len(df_hashcode)
+    hashcode_count = int(total_samples * 0.2)
+    np.random.seed(49)
+    hashcode_indices = np.random.choice(df_hashcode.index, size=hashcode_count, replace=False)
+    hash_codes = [uuid.uuid4().hex for _ in range(hashcode_count)]
+    df_hashcode.loc[hashcode_indices, 'description'] = hash_codes
+    df_hashcode.loc[hashcode_indices, 'business_type'] = 'infra-node'
+    report_df, f1_macro, f1_weighted, acc = model_distill.predict(df_hashcode)
+    TelaPlotter().plot_pdf(report_df['confidence'], save_dir=DirConfig.TEMP_DIR, title="confidence_of_hashcode")
+    report_df.to_csv(os.path.join(DirConfig.TEMP_DIR, "df_hashcode.csv"), index=False)
+    print(f"f1_macro: {f1_macro}, f1_weighted: {f1_weighted}, acc: {acc}")

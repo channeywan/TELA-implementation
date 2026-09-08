@@ -6,60 +6,14 @@ from collections import defaultdict
 import matplotlib.pyplot as plt
 import logging
 import joblib
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent.parent))
 from config.settings import DirConfig, DataConfig, WarehouseConfig, TestConfig
+from data.utils import iterate_first_day, get_circular_trace
 from data.loader import DiskDataLoader
 from visualization.plotter import TelaPlotter
 logger = logging.getLogger(__name__)
-
-
-def iterate_first_day(timestamps) -> int:
-    """
-    计算第一周第一天的行数
-    """
-    target_time = "2023-05-09 00:00:00"
-    target_time = pd.to_datetime(target_time)
-    line_len = -1
-    for timestamp in timestamps:
-        line_len += 1
-        if timestamp.weekday() == target_time.weekday() and timestamp.time() == target_time.time():
-            break
-    return line_len
-
-
-def get_circular_trace(disk_trace_bandwidth: pd.DataFrame, begin_line: int, trace_len: int) -> np.ndarray:
-    """
-    return :DataFrame, shape(trace_len, [disk_capacity, bandwidth])
-    """
-    timestamps = disk_trace_bandwidth["timestamp"]
-    last_timestamp = timestamps.iloc[-1]
-    target_timestamp = last_timestamp + pd.Timedelta("5 min")
-    target_weekday = target_timestamp.weekday()
-    target_time = target_timestamp.time()
-    all_weekdays = timestamps.dt.weekday
-    all_times = timestamps.dt.time
-    mask_match = (all_weekdays == target_weekday) & (
-        all_times == target_time)
-    matches = np.where(mask_match)[0]
-    if len(matches) == 0:
-        return None
-    start_index = matches[0]
-    base_trace = disk_trace_bandwidth.iloc[begin_line:]["bandwidth"].to_numpy(
-    )
-    append_trace = disk_trace_bandwidth.iloc[start_index:]["bandwidth"].to_numpy(
-    )
-    if len(append_trace) == 0:
-        return None
-    len_base = len(base_trace)
-
-    if len_base >= trace_len:
-        circular_bandwidth_trace = base_trace[:trace_len]
-    else:
-        len_needed = trace_len - len_base
-        num_repeats = int(np.ceil(len_needed / len(append_trace)))
-        padding = np.tile(append_trace, num_repeats)[:len_needed]
-        circular_bandwidth_trace = np.concatenate([base_trace, padding])
-    return circular_bandwidth_trace
-
 
 def analyze_peak_hours(df: pd.DataFrame, disks_trace: dict, window_length: str):
     peak_hour_counts = defaultdict(
@@ -120,7 +74,7 @@ def peak_hour_frequency():
     for disk_dict in valley_hour_counts.values():
         for hour_dict in disk_dict.values():
             frequently_valley_hours_ratio.append(
-                np.min(np.array(list(hour_dict.values())))/np.sum(np.array(list(hour_dict.values()))))
+                np.max(np.array(list(hour_dict.values())))/np.sum(np.array(list(hour_dict.values()))))
     frequently_peak_hours_ratio = np.array(frequently_peak_hours_ratio)
     frequently_valley_hours_ratio = np.array(frequently_valley_hours_ratio)
     np.savetxt(os.path.join(save_dir, 'frequently_peak_hours_ratio.txt'),
@@ -147,3 +101,5 @@ def plot_all_disks_peak_hour_distribution(peak_hour_counts: dict, window_length:
             plt.savefig(os.path.join(output_dir, f'{cluster_index}', f'{disk_id}.png'),
                         dpi=300, bbox_inches='tight')
             plt.close()
+if __name__ == "__main__":
+    peak_hour_frequency()

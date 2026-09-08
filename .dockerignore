@@ -1,0 +1,36 @@
+# =============================================================================
+# Docker build context 白名单（极简版）
+# -----------------------------------------------------------------------------
+# 思路：先全部排除，再用 ! 显式放行 Dockerfile 里 COPY 用到的文件。
+# 这样 build context 只剩 ~135 MB（INT8 模型 + tokenizer.json + 少量 .py），
+# 而不是把整个仓库（含 1 GB 的 FP32 ONNX、CSV 数据集、checkpoints…）一起送给 daemon。
+# =============================================================================
+
+# 1. 默认全部排除
+*
+
+# 2. 放行 Dockerfile 里实际 COPY 的入口
+!src/design/__init__.py
+!src/design/app.py
+!src/design/cache.py
+!src/design/config.py
+!src/design/description_builder.py
+!src/design/inference.py
+!src/design/schemas.py
+
+!src/design/requirements.txt
+!src/design/config.yaml
+!src/design/start.sh
+
+# 3. 放行运行时 artifacts（仅 INT8 + tokenizer.json + 标签映射）
+!src/design/artifacts/model_int8.onnx
+!src/design/artifacts/label_map.json
+!src/design/artifacts/tokenizer/tokenizer.json
+
+# 4. 仍然显式排除一切缓存与本地无用文件，作为防御
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/.pytest_cache
+**/.mypy_cache
+**/.DS_Store

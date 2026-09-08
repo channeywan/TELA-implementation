@@ -200,8 +200,7 @@ class UnifiedTransformerModel(business_type_classify):
                          label in enumerate(self.business_type_list)}
         self.label2id = {label: i for i,
                          label in enumerate(self.business_type_list)}
-        self.tokenizer = AutoTokenizer.from_pretrained(
-            self.model_checkpoint)
+        self.tokenizer = None
         self.time_str = datetime.now().strftime("%d%H%M")
 
     def model_init(self, trial):
@@ -213,10 +212,9 @@ class UnifiedTransformerModel(business_type_classify):
         )
 
     def preprocess_data(self, items):
-        items['labels'] = items['business_type'].apply(
-            lambda x: self.business_type_list.index(
-                x) if x in self.business_type_list else -100
-        )
+        type_mapping = {b_type: idx for idx, b_type in enumerate(self.business_type_list)}
+        type_mapping['generic-unknown'] = -100
+        items['labels'] = items['business_type'].map(type_mapping).fillna(-1).astype(int)
         if -1 in items['labels'].values:
             logger.error("有未知的业务类型:")
             unknown_labels = items[items['labels'] == -1]
@@ -240,6 +238,7 @@ class UnifiedTransformerModel(business_type_classify):
         }
 
     def search_best_hyperparameters(self, train_dataset, eval_dataset):
+        self.tokenizer = AutoTokenizer.from_pretrained(self.model_checkpoint)
         training_args = TrainingArguments(
             output_dir=DirConfig.MODEL_DISTILL_DIR,
             num_train_epochs=20,
@@ -295,6 +294,7 @@ class UnifiedTransformerModel(business_type_classify):
         return final_trainer
 
     def train(self, train_dataset, eval_dataset):
+        self.tokenizer = AutoTokenizer.from_pretrained(self.model_checkpoint)
         training_args = TrainingArguments(
             output_dir=DirConfig.MODEL_DISTILL_DIR,
             num_train_epochs=20,
@@ -376,16 +376,15 @@ class UnifiedTransformerModel(business_type_classify):
         logger.info(
             f"Loss curve saved to {os.path.join(save_dir, f'{self.model_name}_loss_curve_{self.time_str}.png')}")
 
-    def plot_confusion_matrix(self, trainer, test_dataset):
-        predictions = trainer.predict(test_dataset)
-        preds = np.argmax(predictions.predictions, axis=-1)
-        labels = predictions.label_ids
-        cm = confusion_matrix(labels, preds)
-
-        cm_norm = cm.astype('float') / cm.sum(axis=1)[:, np.newaxis]
+    def plot_confusion_matrix(self, labels, preds):
 
         plt.figure(figsize=(24, 20))
-        class_names = [self.id2label[i] for i in range(len(self.id2label))]
+        class_names = list(self.id2label.values())+['generic-unknown']
+        all_label_ids = list(range(len(class_names)))
+        cm = confusion_matrix(labels, preds, labels=all_label_ids)
+        with np.errstate(divide='ignore', invalid='ignore'):
+            cm_norm = cm.astype('float') / cm.sum(axis=1)[:, np.newaxis]
+            cm_norm = np.nan_to_num(cm_norm)
 
         sns.heatmap(cm_norm, annot=False, cmap='Blues',
                     xticklabels=class_names, yticklabels=class_names)
@@ -396,10 +395,12 @@ class UnifiedTransformerModel(business_type_classify):
         plt.xticks(rotation=90)
         plt.yticks(rotation=0)
         plt.tight_layout()
-        plt.savefig(os.path.join(DirConfig.TEMP_DIR, self.model_name,
-                    f'{self.model_name}_confusion_matrix_{self.time_str}.png'))
+        save_dir = os.path.join(DirConfig.TEMP_DIR, f'{self.model_name}')
+        if not os.path.exists(save_dir):
+            os.makedirs(save_dir)
+        plt.savefig(os.path.join(save_dir, f'{self.model_name}_confusion_matrix_{self.time_str}.png'))
         logger.info(
-            f"混淆矩阵已保存为 {os.path.join(DirConfig.TEMP_DIR,self.model_name,f'{self.model_name}_confusion_matrix_{self.time_str}.png')}")
+            f"混淆矩阵已保存为 {os.path.join(save_dir, f'{self.model_name}_confusion_matrix_{self.time_str}.png')}")
 
     def set_logger(self):
         log_path = os.path.join(DirConfig.TEMP_DIR, "optuna_logging.txt")
@@ -413,10 +414,8 @@ class UnifiedTransformerModel(business_type_classify):
         optuna_logger.addHandler(file_handler)
 
     def load_trained_model(self):
-        model_path = os.path.join(
-            DirConfig.MODEL_DISTILL_DIR, self.model_name)
-        model = AutoModelForSequenceClassification.from_pretrained(model_path)
-        tokenizer = AutoTokenizer.from_pretrained(model_path)
+        model = AutoModelForSequenceClassification.from_pretrained(os.path.join(DirConfig.MODEL_DISTILL_DIR, self.model_checkpoint))
+        tokenizer = AutoTokenizer.from_pretrained(os.path.join(DirConfig.MODEL_DISTILL_DIR, self.model_checkpoint))
         self.tokenizer = tokenizer
         inference_args = TrainingArguments(
             output_dir="./tmp_inference",
@@ -451,40 +450,38 @@ class UnifiedTransformerModel(business_type_classify):
 
     def try_best_threshold(self, raw_items):
         items = self.preprocess_data(raw_items)
-        tokenized_dataset = self.from_df_to_tokenized_dataset(items)
         trainer = self.load_trained_model()
+        tokenized_dataset = self.from_df_to_tokenized_dataset(items)
         output = trainer.predict(tokenized_dataset)
         logits = output.predictions
         labels = output.label_ids
-        labels[labels == -100] = len(self.business_type_list)
+        UNKNOWN_ID = len(self.business_type_list)
+        labels[labels == -100] = UNKNOWN_ID
         logits_tensor = torch.tensor(logits)
         probs = F.softmax(logits_tensor, dim=-1)
         max_probs, pred_ids = torch.max(probs, dim=-1)
-        UNKNOWN_ID = len(self.business_type_list)
         confidence = max_probs.numpy()
         pred_ids = pred_ids.numpy()
-        final_preds = pred_ids.copy()
         best_threshold = 0
         best_f1_macro = 0
         best_acc = 0
         for threshold in np.linspace(0, 1, 50):
-            mask_unknown = confidence < threshold
-            final_preds[mask_unknown] = UNKNOWN_ID
+            final_preds = np.where(confidence < threshold, UNKNOWN_ID, pred_ids)
             f1_macro = f1_score(labels, final_preds, average='macro')
             f1_weighted = f1_score(labels, final_preds, average='weighted')
             acc = accuracy_score(labels, final_preds)
-            df = pd.DataFrame({
-                'description': items['description'],
-                'confidence': confidence,
-                'true_label': [self.id2label.get(label, 'generic-unknown') for label in labels],
-                'predict_label': [self.id2label.get(pred, 'generic-unknown') for pred in final_preds],
-            })
             path = os.path.join(DirConfig.TRASH_DIR, self.model_name)
             os.makedirs(path, exist_ok=True)
             if f1_macro > best_f1_macro:
                 best_f1_macro = f1_macro
                 best_acc = acc
                 best_threshold = threshold
+            # df = pd.DataFrame({
+            #     'description': items['description'],
+            #     'confidence': confidence,
+            #     'true_label': [self.id2label.get(label, 'generic-unknown') for label in labels],
+            #     'predict_label': [self.id2label.get(pred, 'generic-unknown') for pred in final_preds],
+            # })
             # df.to_csv(os.path.join(
             #     path, f'{self.model_name}_threshold{threshold}.csv'), index=False)
             # print(
@@ -493,9 +490,8 @@ class UnifiedTransformerModel(business_type_classify):
 
     def predict(self, raw_items):
         items = self.preprocess_data(raw_items)
-        tokenized_dataset = self.from_df_to_tokenized_dataset(items)
         trainer = self.load_trained_model()
-        self.plot_confusion_matrix(trainer, tokenized_dataset)
+        tokenized_dataset = self.from_df_to_tokenized_dataset(items)
         output = trainer.predict(tokenized_dataset)
         logits = output.predictions
         labels = output.label_ids
@@ -505,11 +501,11 @@ class UnifiedTransformerModel(business_type_classify):
         probs = F.softmax(logits_tensor, dim=-1)
         max_probs, pred_ids = torch.max(probs, dim=-1)
         UNKNOWN_ID = len(self.business_type_list)
+        print(f"UNKNOWN_ID: {UNKNOWN_ID}")
         confidence = max_probs.numpy()
         pred_ids = pred_ids.numpy()
-        final_preds = pred_ids.copy()
-        mask_unknown = confidence < self.unknown_threshold
-        final_preds[mask_unknown] = UNKNOWN_ID
+        final_preds = np.where(confidence < self.unknown_threshold, UNKNOWN_ID, pred_ids)
+        self.plot_confusion_matrix(labels, final_preds)
         f1_macro = f1_score(labels, final_preds, average='macro')
         f1_weighted = f1_score(labels, final_preds, average='weighted')
         acc = accuracy_score(labels, final_preds)

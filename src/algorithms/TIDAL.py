@@ -18,6 +18,8 @@ from xgboost import XGBRegressor
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.preprocessing import OrdinalEncoder
 import lightgbm as lgb
+from sklearn.metrics import f1_score
+import uuid
 logger = logging.getLogger(__name__)
 
 
@@ -48,6 +50,8 @@ class TIDAL(BaseAlgorithm):
         self.space_imbalance=None
         self.overload_percentage=None
         self.random_state=49
+        self.hashcode_ratio=0
+        self.f1_macro=0
 
     def load_and_preprocess_items(self):
         predicted_items = self.predict(self.test_items.copy())
@@ -196,6 +200,8 @@ class TIDAL(BaseAlgorithm):
         return self.predict_disk_trace_vector(items)
 
     def predict_business_type(self, items: pd.DataFrame):
+        if self.hashcode_ratio > 0:
+            items = self.inject_hashcode(items, self.random_state)
         batch_size = 1024
         model_path = os.path.join(
             DirConfig.MODEL_DISTILL_DIR, self.distill_model)
@@ -206,6 +212,7 @@ class TIDAL(BaseAlgorithm):
         model.eval()
         results = []
         descriptions = items['description'].tolist()
+        real_labels = items['business_type'].tolist()
         with torch.no_grad():
             for i in range(0, len(items), batch_size):
                 batch_text = descriptions[i:i+batch_size]
@@ -219,9 +226,26 @@ class TIDAL(BaseAlgorithm):
                 batch_labels = np.array([model.config.id2label[pid] for pid in batch_ids],dtype=object)
                 batch_labels[unknown_mask] = "generic-unknown"
                 results.extend(batch_labels)
-        # results = self.add_inference_noise(results, model)
+        f1_macro = f1_score(real_labels, results, average='macro')
+        self.f1_macro=f1_macro
+        # results = self.inject_inference_noise(results, model)
         return results
-    def add_inference_noise(self, results: List[str], model: AutoModelForSequenceClassification):
+    def inject_hashcode(self, items: pd.DataFrame,random_state: int):
+        df_hashcode = items.copy()
+        df_hashcode['inject'] = False
+        total_samples = len(df_hashcode)
+        hashcode_count = int(total_samples * self.hashcode_ratio)
+        if hashcode_count == 0:
+            return df_hashcode
+        np.random.seed(random_state)
+        hashcode_indices = np.random.choice(df_hashcode.index, size=hashcode_count, replace=False)
+        hash_codes = [uuid.uuid4().hex for _ in range(hashcode_count)]
+        df_hashcode.loc[hashcode_indices, 'description'] = hash_codes
+        df_hashcode.loc[hashcode_indices, 'business_type'] = 'generic-unknown'
+        df_hashcode.loc[hashcode_indices, 'inject'] = True
+        return df_hashcode
+
+    def inject_inference_noise(self, results: List[str], model: AutoModelForSequenceClassification):
         if self.noise_ratio > 0:
             results = pd.Series(results)
             replacement_pool = pd.Series(
@@ -309,7 +333,9 @@ class TIDAL(BaseAlgorithm):
     def convert_trace_to_vector(self, trace_df: pd.DataFrame):
         week_bandwidth = get_circular_trace_util(
             trace_df, iterate_first_day_util(trace_df['timestamp']), 288*7)
-        shifted_bandwidth = np.roll(week_bandwidth, -60)
+        shifted_bandwidth=week_bandwidth
+        #主实验需要将断点设置在5点钟，需要取消下面的注释
+        # shifted_bandwidth = np.roll(week_bandwidth, -60)
         week_df = pd.DataFrame({
             'datetime': pd.date_range(start='2023-05-09 00:00:00', periods=len(week_bandwidth), freq='5min'),
             'bandwidth': shifted_bandwidth

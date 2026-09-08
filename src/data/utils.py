@@ -8,6 +8,10 @@ from config.settings import DataConfig, TestConfig, WarehouseConfig, DirConfig
 from collections import Counter
 from data.loader import DiskDataLoader
 import logging
+import re
+import math
+import random
+import string
 logger = logging.getLogger(__name__)
 
 
@@ -164,7 +168,42 @@ def get_circular_trace(disk_trace_bandwidth: pd.DataFrame, begin_line: int, trac
         circular_bandwidth_trace = np.concatenate([base_trace, padding])
     return circular_bandwidth_trace.copy()
 
-
+def inject_hashcode(items: pd.DataFrame, hashcode_ratio,random_state, min_len: int = 15, max_len: int = 32):
+    """
+    :param items: 原始 DataFrame
+    :param random_state: 随机种子，保证结果可复现
+    :param min_len: 随机乱码的最小长度 (默认 8)
+    :param max_len: 随机乱码的最大长度 (默认 32)
+    """
+    df_hashcode = items.copy()
+    df_hashcode['inject'] = False
+    total_samples = len(df_hashcode)
+    hashcode_count = int(total_samples * hashcode_ratio)
+    
+    if hashcode_count == 0:
+        return df_hashcode
+        
+    np.random.seed(random_state)
+    random.seed(random_state)
+    
+    # 随机抽取需要注入的行索引
+    hashcode_indices = np.random.choice(df_hashcode.index, size=hashcode_count, replace=False)
+    
+    # 定义字符池：大小写字母 + 数字 + 下划线
+    char_pool = string.ascii_letters + string.digits + '_'+'-'
+    
+    # 核心修改：生成随机长度、随机字符的乱码列表
+    hash_codes = [
+        ''.join(random.choices(char_pool, k=random.randint(min_len, max_len)))
+        for _ in range(hashcode_count)
+    ]
+    
+    # 注入数据
+    df_hashcode.loc[hashcode_indices, 'description'] = hash_codes
+    df_hashcode.loc[hashcode_indices, 'business_type'] = 'generic-unknown'
+    df_hashcode.loc[hashcode_indices, 'inject'] = True
+    df_hashcode.loc[hashcode_indices, 'disk_name'] = hash_codes
+    return df_hashcode
 class PeakValleyWindowsDistribution:
     def __init__(self):
         self.windows_length_in_one_day = 6
@@ -220,3 +259,67 @@ class PeakValleyWindowsDistribution:
         weekly_peak_distribution = weekly_peak_distribution.dt.hour.to_list()
         weekly_valley_distribution = weekly_valley_distribution.dt.hour.to_list()
         return weekly_peak_distribution, weekly_valley_distribution
+import re
+import math
+from collections import Counter
+
+
+class NoiseFilter:
+    def __init__(self):
+        self.chinese_pattern = re.compile(r'[\u4e00-\u9fa5]')
+        self.smart_hash_pattern = re.compile(r'(?<![^-_ ])(?=[a-zA-Z0-9]*[0-9])[a-zA-Z0-9]{8,}(?=[-_ ]|$)')
+        self.consonant_pattern = re.compile(r'[bcdfghjklmnpqrstvwxyzBCDFGHJKLMNPQRSTVWXYZ]{4,}')
+        impossible_bigrams = [
+             "zj", "zx", "zq", "zw", "zv",
+             "qz", "qx", "qj", "qk", "qv",
+             "xj", "xz", "xq", "xw", "xv",
+             "jx", "jz", "jq", "jw", "jv",
+             "vw", "vx", "vz", "vq", "vj"
+        ]
+        self.bigram_pattern = re.compile('|'.join(impossible_bigrams), re.IGNORECASE)
+        self.random_vector = [26, 26, 10]
+        self.random_vector_mag = math.sqrt(sum(x**2 for x in self.random_vector))
+        golden_words = [
+            "mysql", "redis", "nginx", "kafka", "hadoop", "spark", "k8s", 
+            "kubernetes", "elastic", "mongo", "postgres", "oracle", "tomcat", 
+            "zookeeper", "rabbitmq", "clickhouse", "prometheus", "grafana","asg","tidb","GPU","log"
+        ]
+        self.golden_words_pattern = re.compile('|'.join(golden_words), re.IGNORECASE)
+        system_words = [
+            "未命名", "默认项目", "数据盘", "系统盘"
+        ]
+        # 生成一个形如 "未命名|默认项目|数据盘|..." 的正则替换模式
+        self.system_words_pattern = re.compile('|'.join(system_words))
+
+    def calculate_entropy(self, text):
+        if not text: return 0
+        entropy = 0
+        length = len(text)
+        for count in Counter(text).values():
+            p_x = count / length
+            entropy += - p_x * math.log2(p_x)
+        return entropy
+
+    def is_random_noise(self, text):
+        if not isinstance(text, str): return True
+        cleaned_text = self.system_words_pattern.sub('', text.strip())
+        lower_text = cleaned_text.lower()
+        if self.chinese_pattern.search(lower_text):
+            return False
+        if self.golden_words_pattern.search(lower_text): 
+            return False
+        cleaned_text = self.smart_hash_pattern.sub('', cleaned_text)
+        if self.consonant_pattern.search(lower_text):
+            return True
+        if self.bigram_pattern.search(lower_text):
+            return True
+        core_text = cleaned_text.strip('-_,()[] ')
+        if len(core_text) < 3: 
+            return True
+        pure_chars = re.sub(r'[-_,\(\)\[\] ]', '', core_text)
+        if not pure_chars: return True 
+        return False
+
+
+    
+
