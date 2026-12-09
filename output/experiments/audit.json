@@ -1,0 +1,225 @@
+{
+  "random_30_70": {
+    "all_entities": 33079,
+    "unique_disk_ID": 30052,
+    "unique_appid": 555,
+    "training_count": 9923,
+    "placement_count": 23156,
+    "same_disk_count": 1317,
+    "same_text_inclusive_count": 4447,
+    "seen_appid_inclusive_count": 22866,
+    "unseen_stratum_count": 284,
+    "predicted_mean_over_metadata_mean": 0.540152412636579,
+    "trace_metadata_mean_correlation": 1.0,
+    "train_cluster_bundle_agreement": 1.0,
+    "train_embedding_bundle_max_absolute_difference": 0.0,
+    "duplicate_shape_cosine_mean_nonconstant": 1.0,
+    "duplicate_constant_target_count": 0,
+    "duplicate_shapes_allclose": true,
+    "strata": {
+      "D_same_disk": {
+        "count": 1317,
+        "bandwidth_share": 0.062066115973872564
+      },
+      "T_same_text": {
+        "count": 3273,
+        "bandwidth_share": 0.05404651657689199
+      },
+      "A_same_appid": {
+        "count": 18282,
+        "bandwidth_share": 0.8803822146437816
+      },
+      "U_unseen_appid": {
+        "count": 284,
+        "bandwidth_share": 0.003505152805453992
+      }
+    },
+    "bandwidth_tail": {
+      "top_1pct_share": 0.407396704252876,
+      "top_5pct_share": 0.7278980820877606,
+      "top_20pct_share": 0.9532730654255361
+    },
+    "all_bandwidth_median": 9557.110615079366,
+    "all_bandwidth_mean": 229022.9147705475,
+    "prediction_mean_by_size": {
+      "top1": 0.3550432264438465,
+      "top5": 0.4592078940505471,
+      "bottom80": 1.2958536863601609
+    },
+    "duplicate_raw_week_exact_fraction": 1.0,
+    "repeated_disk_ID_groups": 2882,
+    "repeated_disk_ID_entities": 5909,
+    "repeated_disk_ID_identical_mean_and_peak_groups": 2882,
+    "top50_appid_disk_share": 0.7971522718340941,
+    "historical_DTW_pairs": {
+      "count": 33079,
+      "same_disk_fraction": 0.14305148281386984,
+      "overall_similarity_mean": 0.2270396227383467,
+      "non_duplicate_similarity_mean": 0.09800838468133384,
+      "same_text_non_duplicate_count": 6574,
+      "same_text_non_duplicate_similarity_mean": 0.07850401042060692,
+      "random_similarity_mean": 0.03299284785561746
+    },
+    "reference_comparisons": {
+      "all_entities": {
+        "actual": 33079,
+        "expected": 33079,
+        "relative_difference": 0.0
+      },
+      "unique_disk_ID": {
+        "actual": 30052,
+        "expected": 30052,
+        "relative_difference": 0.0
+      },
+      "unique_appid": {
+        "actual": 555,
+        "expected": 555,
+        "relative_difference": 0.0
+      },
+      "training_count": {
+        "actual": 9923,
+        "expected": 9923,
+        "relative_difference": 0.0
+      },
+      "placement_count": {
+        "actual": 23156,
+        "expected": 23156,
+        "relative_difference": 0.0
+      },
+      "same_disk_count": {
+        "actual": 1317,
+        "expected": 1317,
+        "relative_difference": 0.0
+      },
+      "same_text_inclusive_count": {
+        "actual": 4447,
+        "expected": 4447,
+        "relative_difference": 0.0
+      },
+      "seen_appid_inclusive_count": {
+        "actual": 22866,
+        "expected": 22866,
+        "relative_difference": 0.0
+      },
+      "unseen_stratum_count": {
+        "actual": 284,
+        "expected": 284,
+        "relative_difference": 0.0
+      },
+      "predicted_mean_over_metadata_mean": {
+        "actual": 0.540152412636579,
+        "expected": 0.541,
+        "relative_difference": 0.001566704923144277
+      }
+    }
+  },
+  "flat_22023": {
+    "all_entities": 33079,
+    "unique_disk_ID": 30052,
+    "unique_appid": 555,
+    "training_count": 9923,
+    "placement_count": 22023,
+    "same_disk_count": 164,
+    "same_text_inclusive_count": 1858,
+    "seen_appid_inclusive_count": 21293,
+    "unseen_stratum_count": 719,
+    "predicted_mean_over_metadata_mean": 0.732891572697321,
+    "trace_metadata_mean_correlation": 0.9999999999999989,
+    "train_cluster_bundle_agreement": 1.0,
+    "train_embedding_bundle_max_absolute_difference": 0.0,
+    "duplicate_shape_cosine_mean_nonconstant": 1.0,
+    "duplicate_constant_target_count": 0,
+    "duplicate_shapes_allclose": true,
+    "strata": {
+      "D_same_disk": {
+        "count": 164,
+        "bandwidth_share": 0.04154775872440339
+      },
+      "T_same_text": {
+        "count": 1705,
+        "bandwidth_share": 0.05594330544646947
+      },
+      "A_same_appid": {
+        "count": 19435,
+        "bandwidth_share": 0.8874030621702464
+      },
+      "U_unseen_appid": {
+        "count": 719,
+        "bandwidth_share": 0.015105873658880614
+      }
+    },
+    "bandwidth_tail": {
+      "top_1pct_share": 0.407396704252876,
+      "top_5pct_share": 0.7278980820877606,
+      "top_20pct_share": 0.9532730654255361
+    },
+    "all_bandwidth_median": 9557.110615079366,
+    "all_bandwidth_mean": 229022.9147705475,
+    "prediction_mean_by_size": {
+      "top1": 0.3210457736543882,
+      "top5": 0.3743522351565366,
+      "bottom80": 6.08756593959008
+    },
+    "duplicate_raw_week_exact_fraction": 1.0,
+    "repeated_disk_ID_groups": 2882,
+    "repeated_disk_ID_entities": 5909,
+    "repeated_disk_ID_identical_mean_and_peak_groups": 2882,
+    "top50_appid_disk_share": 0.7971522718340941,
+    "historical_DTW_pairs": {
+      "count": 33079,
+      "same_disk_fraction": 0.14305148281386984,
+      "overall_similarity_mean": 0.2270396227383467,
+      "non_duplicate_similarity_mean": 0.09800838468133384,
+      "same_text_non_duplicate_count": 6574,
+      "same_text_non_duplicate_similarity_mean": 0.07850401042060692,
+      "random_similarity_mean": 0.03299284785561746
+    },
+    "reference_comparisons": {
+      "all_entities": {
+        "actual": 33079,
+        "expected": 33079,
+        "relative_difference": 0.0
+      },
+      "unique_disk_ID": {
+        "actual": 30052,
+        "expected": 30052,
+        "relative_difference": 0.0
+      },
+      "unique_appid": {
+        "actual": 555,
+        "expected": 555,
+        "relative_difference": 0.0
+      },
+      "training_count": {
+        "actual": 9923,
+        "expected": 9923,
+        "relative_difference": 0.0
+      },
+      "placement_count": {
+        "actual": 22023,
+        "expected": 22023,
+        "relative_difference": 0.0
+      },
+      "same_disk_count": {
+        "actual": 164,
+        "expected": 164,
+        "relative_difference": 0.0
+      },
+      "same_text_inclusive_count": {
+        "actual": 1858,
+        "expected": 1858,
+        "relative_difference": 0.0
+      },
+      "unseen_stratum_count": {
+        "actual": 719,
+        "expected": 719,
+        "relative_difference": 0.0
+      },
+      "predicted_mean_over_metadata_mean": {
+        "actual": 0.732891572697321,
+        "expected": 0.734,
+        "relative_difference": 0.0015101189409795857
+      }
+    }
+  }
+}

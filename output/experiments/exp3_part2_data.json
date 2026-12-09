@@ -1,0 +1,6 @@
+{
+  "deduplicated_count": 30052,
+  "appid_count": 555,
+  "folds": 5,
+  "deduplication": "lowest cluster_index entity per disk_ID"
+}

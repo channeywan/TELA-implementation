@@ -1,0 +1,32 @@
+{
+  "baseline": "/data/tidal_info/tidal2/output/placement/TIDAL/flat_22023_seed42_32f57ba189a2_algseed42/min_peak_utilization/TIDAL_metrics.json",
+  "exact_match": false,
+  "differences": {
+    "average_violation_count": {
+      "existing": 64.0,
+      "new": 77.16666666666667
+    },
+    "average_peak_to_average_ratio": {
+      "existing": 1.2276670142761295,
+      "new": 1.2244426726202913
+    },
+    "violation_count_by_warehouse": {
+      "existing": [
+        0,
+        48,
+        1,
+        0,
+        0,
+        335
+      ],
+      "new": [
+        0,
+        1,
+        154,
+        0,
+        4,
+        304
+      ]
+    }
+  }
+}

@@ -1,0 +1,162 @@
+2026-12-09 10:53:35,287 INFO __main__: Loading read-only context: random_30_70
+2026-12-09 10:53:36,690 INFO data.loader: total loaded 33079 disks
+2026-12-09 10:53:51,364 INFO __main__: Context ready: random_30_70 train=9923 test=23156
+2026-12-09 10:53:57,868 INFO __main__: Loading read-only context: flat_22023
+2026-12-09 10:53:58,781 INFO data.loader: total loaded 33079 disks
+2026-12-09 10:54:15,002 INFO __main__: Context ready: flat_22023 train=9923 test=22023
+2026-12-09 10:58:28,592 INFO experiments.common: Loading read-only context: random_30_70
+2026-12-09 10:58:29,612 INFO data.loader: total loaded 33079 disks
+2026-12-09 10:58:41,317 INFO experiments.common: Context ready: random_30_70 train=9923 test=23156
+2026-12-09 10:58:47,858 INFO __main__: Experiment 2: random_30_70
+2026-12-09 10:58:49,079 INFO __main__: Fitting RidgeCV embedding probes: train=9923 query=23156
+2026-12-09 10:58:50,194 INFO __main__: RidgeCV selected shape alpha=0.23101297000831592 amplitude alpha=0.23101297000831592
+2026-12-09 10:58:50,195 INFO __main__: Fitting small MLP shape probe (frozen embedding inputs)
+2026-12-09 10:58:52,497 INFO __main__: MLP stopped after 24 iterations
+2026-12-09 10:58:52,498 INFO __main__: Fitting character n-gram probes
+2026-12-09 10:58:58,334 INFO __main__: Experiment 2 completed: random_30_70 checks={'R2_cluster_accuracy': 0.5379167386422525, 'R9_cos_mean': 0.9795287251472473, 'R1_cos_mean': 0.016091311536729335, 'R3_duplicate_effect': 0.032618552446365356}
+2026-12-09 10:58:58,340 INFO experiments.common: Loading read-only context: flat_22023
+2026-12-09 10:58:59,024 INFO data.loader: total loaded 33079 disks
+2026-12-09 10:59:13,423 INFO experiments.common: Context ready: flat_22023 train=9923 test=22023
+2026-12-09 10:59:20,268 INFO __main__: Experiment 2: flat_22023
+2026-12-09 10:59:21,599 INFO __main__: Fitting RidgeCV embedding probes: train=9923 query=22023
+2026-12-09 10:59:22,705 INFO __main__: RidgeCV selected shape alpha=0.08111308307896872 amplitude alpha=0.08111308307896872
+2026-12-09 10:59:22,705 INFO __main__: Fitting small MLP shape probe (frozen embedding inputs)
+2026-12-09 10:59:26,346 INFO __main__: MLP stopped after 35 iterations
+2026-12-09 10:59:26,347 INFO __main__: Fitting character n-gram probes
+2026-12-09 10:59:32,331 WARNING experiments.common: Deviation: flat_22023: current TIDAL accuracy=0.2900, outside the document's 0.5–0.6 estimate (different split/model)
+2026-12-09 10:59:32,331 INFO __main__: Experiment 2 completed: flat_22023 checks={'R2_cluster_accuracy': 0.2899695772601371, 'R9_cos_mean': 0.9599408507347107, 'R1_cos_mean': -0.010420621000230312, 'R3_duplicate_effect': 0.0008444339036941528}
+2026-12-09 11:00:11,740 INFO experiments.common: Loading read-only context: flat_22023
+2026-12-09 11:00:12,700 INFO data.loader: total loaded 33079 disks
+2026-12-09 11:00:26,874 INFO experiments.common: Context ready: flat_22023 train=9923 test=22023
+2026-12-09 11:00:33,399 INFO __main__: Experiment 1 flat_22023 run 1/2: V2_predcluster_predamp min_peak_utilization order=None
+2026-12-09 11:00:34,087 INFO data.loader: total loaded 33079 disks
+2026-12-09 11:00:34,440 INFO algorithms.base_algorithm: TIDAL episode 1/1
+2026-12-09 11:00:34,441 INFO algorithms.TIDAL: reusing predictions for 22023 pending disks
+2026-12-09 11:00:35,450 INFO algorithms.base_algorithm: loading the complete trace database
+2026-12-09 11:00:41,750 INFO experiments.common: Loading read-only context: random_30_70
+2026-12-09 11:00:42,747 INFO data.loader: total loaded 33079 disks
+2026-12-09 11:00:54,839 INFO experiments.common: Context ready: random_30_70 train=9923 test=23156
+2026-12-09 11:00:54,840 INFO experiments.common: Loading read-only context: flat_22023
+2026-12-09 11:00:55,561 INFO data.loader: total loaded 33079 disks
+2026-12-09 11:00:55,916 INFO algorithms.base_algorithm: TIDAL starts placing 22023 disks
+2026-12-09 11:01:10,091 INFO experiments.common: Context ready: flat_22023 train=9923 test=22023
+2026-12-09 11:01:16,703 INFO __main__: Experiment 3 part 1: random_30_70
+2026-12-09 11:01:27,883 INFO __main__: Restricted tenant kNN: 5120/23156 queries
+2026-12-09 11:01:28,602 INFO __main__: Restricted tenant kNN: 10240/23156 queries
+2026-12-09 11:01:29,319 INFO __main__: Restricted tenant kNN: 15360/23156 queries
+2026-12-09 11:01:30,040 INFO __main__: Restricted tenant kNN: 20480/23156 queries
+2026-12-09 11:01:30,411 INFO __main__: Restricted tenant kNN: 23156/23156 queries
+2026-12-09 11:01:37,375 INFO __main__: Experiment 3 part 1: flat_22023
+2026-12-09 11:01:46,742 INFO __main__: Restricted tenant kNN: 5120/22023 queries
+2026-12-09 11:01:47,450 INFO __main__: Restricted tenant kNN: 10240/22023 queries
+2026-12-09 11:01:48,205 INFO __main__: Restricted tenant kNN: 15360/22023 queries
+2026-12-09 11:01:48,953 INFO __main__: Restricted tenant kNN: 20480/22023 queries
+2026-12-09 11:01:49,182 INFO __main__: Restricted tenant kNN: 22023/22023 queries
+2026-12-09 11:01:49,503 INFO __main__: Experiment 3 part 2: full-data disk-ID deduplication
+2026-12-09 11:01:49,999 INFO __main__: GroupKFold fold 1/5: reference=24041 query=6011
+2026-12-09 11:01:58,467 INFO experiments.exp2_text_ceiling: Fitting RidgeCV embedding probes: train=24041 query=6011
+2026-12-09 11:02:00,996 INFO experiments.exp2_text_ceiling: RidgeCV selected shape alpha=0.23101297000831592 amplitude alpha=0.08111308307896872
+2026-12-09 11:02:00,996 INFO experiments.exp2_text_ceiling: Fitting character n-gram probes
+2026-12-09 11:02:11,308 INFO __main__: GroupKFold fold 2/5: reference=24041 query=6011
+2026-12-09 11:02:20,424 INFO experiments.exp2_text_ceiling: Fitting RidgeCV embedding probes: train=24041 query=6011
+2026-12-09 11:02:23,311 INFO experiments.exp2_text_ceiling: RidgeCV selected shape alpha=0.23101297000831592 amplitude alpha=0.08111308307896872
+2026-12-09 11:02:23,311 INFO experiments.exp2_text_ceiling: Fitting character n-gram probes
+2026-12-09 11:02:33,741 INFO __main__: GroupKFold fold 3/5: reference=24042 query=6010
+2026-12-09 11:02:42,998 INFO experiments.exp2_text_ceiling: Fitting RidgeCV embedding probes: train=24042 query=6010
+2026-12-09 11:02:46,397 INFO experiments.exp2_text_ceiling: RidgeCV selected shape alpha=0.23101297000831592 amplitude alpha=0.08111308307896872
+2026-12-09 11:02:46,398 INFO experiments.exp2_text_ceiling: Fitting character n-gram probes
+2026-12-09 11:02:48,495 INFO algorithms.base_algorithm: TIDAL placed 22023/22023 disks
+2026-12-09 11:02:48,601 WARNING matplotlib: /home/wcl/.config/matplotlib is not a writable directory
+2026-12-09 11:02:48,601 WARNING matplotlib: Matplotlib created a temporary cache directory at /tmp/matplotlib-j8prcutv because there was an issue with the default path ({configdir}); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+2026-12-09 11:02:48,926 INFO matplotlib.font_manager: Failed to extract font properties from /usr/share/fonts/SimHei.ttf: FT_Open_Face (ft2font.cpp line 200) failed with error 0x02: unknown file format
+2026-12-09 11:02:48,946 INFO matplotlib.font_manager: generated new fontManager
+2026-12-09 11:02:49,580 INFO algorithms.base_algorithm: metrics written to /data/tidal_info/tidal2/output/experiments/exp1/flat_22023_seed42_32f57ba189a2_algseed42/V2_predcluster_predamp/min_peak_utilization/TIDAL_metrics.json
+2026-12-09 11:02:49,613 INFO algorithms.base_algorithm: TIDAL completed in 134.055 seconds
+2026-12-09 11:02:49,620 WARNING experiments.common: Deviation: V2 reproduction FAILED for flat_22023_seed42_32f57ba189a2_algseed42/min_peak_utilization: {'average_violation_count': {'existing': 64.0, 'new': 77.16666666666667}, 'average_peak_to_average_ratio': {'existing': 1.2276670142761295, 'new': 1.2244426726202913}, 'violation_count_by_warehouse': {'existing': [0, 48, 1, 0, 0, 335], 'new': [0, 1, 154, 0, 4, 304]}}. Remaining oracle runs stopped as required.
+2026-12-09 11:02:57,249 INFO __main__: GroupKFold fold 4/5: reference=24042 query=6010
+2026-12-09 11:03:06,039 INFO experiments.exp2_text_ceiling: Fitting RidgeCV embedding probes: train=24042 query=6010
+2026-12-09 11:03:08,383 INFO experiments.exp2_text_ceiling: RidgeCV selected shape alpha=0.23101297000831592 amplitude alpha=0.08111308307896872
+2026-12-09 11:03:08,383 INFO experiments.exp2_text_ceiling: Fitting character n-gram probes
+2026-12-09 11:03:19,409 INFO __main__: GroupKFold fold 5/5: reference=24042 query=6010
+2026-12-09 11:03:28,236 INFO experiments.exp2_text_ceiling: Fitting RidgeCV embedding probes: train=24042 query=6010
+2026-12-09 11:03:30,508 INFO experiments.exp2_text_ceiling: RidgeCV selected shape alpha=0.23101297000831592 amplitude alpha=0.23101297000831592
+2026-12-09 11:03:30,508 INFO experiments.exp2_text_ceiling: Fitting character n-gram probes
+2026-12-09 11:03:40,517 INFO __main__: KFold fold 1/5: reference=24041 query=6011
+2026-12-09 11:03:49,533 INFO experiments.exp2_text_ceiling: Fitting RidgeCV embedding probes: train=24041 query=6011
+2026-12-09 11:03:51,868 INFO experiments.exp2_text_ceiling: RidgeCV selected shape alpha=0.23101297000831592 amplitude alpha=0.23101297000831592
+2026-12-09 11:03:51,868 INFO experiments.exp2_text_ceiling: Fitting character n-gram probes
+2026-12-09 11:04:02,335 INFO __main__: KFold fold 2/5: reference=24041 query=6011
+2026-12-09 11:04:11,405 INFO experiments.exp2_text_ceiling: Fitting RidgeCV embedding probes: train=24041 query=6011
+2026-12-09 11:04:13,427 INFO experiments.common: Loading read-only context: random_30_70
+2026-12-09 11:04:13,878 INFO experiments.exp2_text_ceiling: RidgeCV selected shape alpha=0.23101297000831592 amplitude alpha=0.23101297000831592
+2026-12-09 11:04:13,878 INFO experiments.exp2_text_ceiling: Fitting character n-gram probes
+2026-12-09 11:04:14,431 INFO data.loader: total loaded 33079 disks
+2026-12-09 11:04:23,782 INFO __main__: KFold fold 3/5: reference=24042 query=6010
+2026-12-09 11:04:25,965 INFO experiments.common: Context ready: random_30_70 train=9923 test=23156
+2026-12-09 11:04:32,664 INFO experiments.exp2_text_ceiling: Fitting RidgeCV embedding probes: train=24042 query=6010
+2026-12-09 11:04:33,330 INFO experiments.common: Loading read-only context: flat_22023
+2026-12-09 11:04:34,023 INFO data.loader: total loaded 33079 disks
+2026-12-09 11:04:35,087 INFO experiments.exp2_text_ceiling: RidgeCV selected shape alpha=0.23101297000831592 amplitude alpha=0.23101297000831592
+2026-12-09 11:04:35,088 INFO experiments.exp2_text_ceiling: Fitting character n-gram probes
+2026-12-09 11:04:45,262 INFO __main__: KFold fold 4/5: reference=24042 query=6010
+2026-12-09 11:04:48,400 INFO experiments.common: Context ready: flat_22023 train=9923 test=22023
+2026-12-09 11:04:54,396 INFO experiments.exp2_text_ceiling: Fitting RidgeCV embedding probes: train=24042 query=6010
+2026-12-09 11:04:57,547 INFO experiments.exp2_text_ceiling: RidgeCV selected shape alpha=0.23101297000831592 amplitude alpha=0.23101297000831592
+2026-12-09 11:04:57,547 INFO experiments.exp2_text_ceiling: Fitting character n-gram probes
+2026-12-09 11:05:07,768 INFO __main__: KFold fold 5/5: reference=24042 query=6010
+2026-12-09 11:05:16,690 INFO experiments.exp2_text_ceiling: Fitting RidgeCV embedding probes: train=24042 query=6010
+2026-12-09 11:05:19,052 INFO experiments.exp2_text_ceiling: RidgeCV selected shape alpha=0.23101297000831592 amplitude alpha=0.23101297000831592
+2026-12-09 11:05:19,052 INFO experiments.exp2_text_ceiling: Fitting character n-gram probes
+2026-12-09 11:05:41,302 INFO experiments.common: Loading read-only context: random_30_70
+2026-12-09 11:05:42,318 INFO data.loader: total loaded 33079 disks
+2026-12-09 11:05:54,120 INFO experiments.common: Context ready: random_30_70 train=9923 test=23156
+2026-12-09 11:06:01,032 INFO __main__: Experiment 2: random_30_70
+2026-12-09 11:06:02,171 INFO __main__: Fitting RidgeCV embedding probes: train=9923 query=23156
+2026-12-09 11:06:03,245 INFO __main__: RidgeCV selected shape alpha=0.23101297000831592 amplitude alpha=0.23101297000831592
+2026-12-09 11:06:03,245 INFO __main__: Fitting small MLP shape probe (frozen embedding inputs)
+2026-12-09 11:06:05,302 INFO __main__: MLP stopped after 24 iterations
+2026-12-09 11:06:05,304 INFO __main__: Fitting character n-gram probes
+2026-12-09 11:06:11,481 INFO __main__: Experiment 2 completed: random_30_70 checks={'R2_cluster_accuracy': 0.5379167386422525, 'R9_cos_mean': 0.9795287251472473, 'R1_cos_mean': 0.016091311536729335, 'R3_duplicate_effect': 0.029448598623275757}
+2026-12-09 11:06:11,482 INFO experiments.common: Loading read-only context: flat_22023
+2026-12-09 11:06:12,169 INFO data.loader: total loaded 33079 disks
+2026-12-09 11:06:26,609 INFO experiments.common: Context ready: flat_22023 train=9923 test=22023
+2026-12-09 11:06:33,820 INFO __main__: Experiment 2: flat_22023
+2026-12-09 11:06:34,170 INFO experiments.common: Loading read-only context: random_30_70
+2026-12-09 11:06:34,839 INFO __main__: Fitting RidgeCV embedding probes: train=9923 query=22023
+2026-12-09 11:06:35,510 INFO data.loader: total loaded 33079 disks
+2026-12-09 11:06:35,937 INFO __main__: RidgeCV selected shape alpha=0.08111308307896872 amplitude alpha=0.08111308307896872
+2026-12-09 11:06:35,937 INFO __main__: Fitting small MLP shape probe (frozen embedding inputs)
+2026-12-09 11:06:39,267 INFO __main__: MLP stopped after 35 iterations
+2026-12-09 11:06:39,267 INFO __main__: Fitting character n-gram probes
+2026-12-09 11:06:45,173 WARNING experiments.common: Deviation: flat_22023: current TIDAL accuracy=0.2900, outside the document's 0.5–0.6 estimate (different split/model)
+2026-12-09 11:06:45,174 INFO __main__: Experiment 2 completed: flat_22023 checks={'R2_cluster_accuracy': 0.2899695772601371, 'R9_cos_mean': 0.9599408507347107, 'R1_cos_mean': -0.010420621000230312, 'R3_duplicate_effect': 0.0034551024436950684}
+2026-12-09 11:06:47,296 INFO experiments.common: Context ready: random_30_70 train=9923 test=23156
+2026-12-09 11:06:56,883 INFO experiments.common: Loading read-only context: flat_22023
+2026-12-09 11:06:57,861 INFO data.loader: total loaded 33079 disks
+2026-12-09 11:07:11,617 INFO experiments.common: Loading read-only context: random_30_70
+2026-12-09 11:07:12,184 INFO experiments.common: Context ready: flat_22023 train=9923 test=22023
+2026-12-09 11:07:12,695 INFO data.loader: total loaded 33079 disks
+2026-12-09 11:07:24,196 INFO experiments.common: Context ready: random_30_70 train=9923 test=23156
+2026-12-09 11:07:24,198 INFO experiments.common: Loading read-only context: flat_22023
+2026-12-09 11:07:24,886 INFO data.loader: total loaded 33079 disks
+2026-12-09 11:07:39,076 INFO experiments.common: Context ready: flat_22023 train=9923 test=22023
+2026-12-09 11:07:45,995 INFO __main__: Experiment 3 part 1: random_30_70
+2026-12-09 11:07:57,036 INFO __main__: Restricted tenant kNN: 5120/23156 queries
+2026-12-09 11:07:57,801 INFO __main__: Restricted tenant kNN: 10240/23156 queries
+2026-12-09 11:07:58,581 INFO __main__: Restricted tenant kNN: 15360/23156 queries
+2026-12-09 11:07:59,319 INFO __main__: Restricted tenant kNN: 20480/23156 queries
+2026-12-09 11:07:59,704 INFO __main__: Restricted tenant kNN: 23156/23156 queries
+2026-12-09 11:08:07,216 INFO __main__: Experiment 3 part 1: flat_22023
+2026-12-09 11:08:16,468 INFO __main__: Restricted tenant kNN: 5120/22023 queries
+2026-12-09 11:08:17,178 INFO __main__: Restricted tenant kNN: 10240/22023 queries
+2026-12-09 11:08:17,898 INFO __main__: Restricted tenant kNN: 15360/22023 queries
+2026-12-09 11:08:18,621 INFO __main__: Restricted tenant kNN: 20480/22023 queries
+2026-12-09 11:08:18,847 INFO __main__: Restricted tenant kNN: 22023/22023 queries
+2026-12-09 11:09:41,537 INFO experiments.common: Loading read-only context: random_30_70
+2026-12-09 11:09:42,553 INFO data.loader: total loaded 33079 disks
+2026-12-09 11:09:54,319 INFO experiments.common: Context ready: random_30_70 train=9923 test=23156
+2026-12-09 11:09:54,321 INFO experiments.common: Loading read-only context: flat_22023
+2026-12-09 11:09:55,010 INFO data.loader: total loaded 33079 disks
+2026-12-09 11:10:09,280 INFO experiments.common: Context ready: flat_22023 train=9923 test=22023
+2026-12-09 11:10:23,879 INFO matplotlib.font_manager: Failed to extract font properties from /usr/share/fonts/SimHei.ttf: FT_Open_Face (ft2font.cpp line 200) failed with error 0x02: unknown file format
+2026-12-09 11:10:23,919 INFO matplotlib.font_manager: generated new fontManager

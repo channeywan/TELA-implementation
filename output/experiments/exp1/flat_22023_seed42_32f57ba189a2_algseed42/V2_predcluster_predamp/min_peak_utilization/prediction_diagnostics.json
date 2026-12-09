@@ -1,0 +1,5 @@
+{
+  "mean_correction_count": 994,
+  "pending_disks": 22023,
+  "scheduling_method": "min_peak_utilization"
+}

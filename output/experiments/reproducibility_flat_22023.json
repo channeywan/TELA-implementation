@@ -1,0 +1,37 @@
+{
+  "min_peak_utilization": {
+    "repeated_prediction_with_identical_inputs": {
+      "top1_entity_changed_count": 297,
+      "cluster_changed_count": 322,
+      "inputs": "identical in-memory items, embeddings and trained bundle; a fresh inherited ANN is constructed"
+    },
+    "stored_vectors_replay_matches_archived_placements": true,
+    "stored_vectors_replay_mismatch_count": 0,
+    "current_vs_stored_cluster_mismatch_count": 325,
+    "current_vs_stored_top1_entity_mismatch_count": 347,
+    "current_over_stored_total_predicted_mean": 0.9987948473561178,
+    "predicted_mean_changed_count_rtol_1e_10": 341,
+    "predicted_cv_changed_count_rtol_1e_10": 341,
+    "changed_top1_same_description_fraction": 0.8818443804034583,
+    "changed_top1_cosine_tied_within_1e_6_fraction": 0.8818443804034583,
+    "changed_top1_reference_shape_cosine_mean": -0.2516596019268036,
+    "current_vectors_replay_matches_new_simulation": true
+  },
+  "min_delta_utilization_variance": {
+    "repeated_prediction_with_identical_inputs": {
+      "top1_entity_changed_count": 297,
+      "cluster_changed_count": 322,
+      "inputs": "identical in-memory items, embeddings and trained bundle; a fresh inherited ANN is constructed"
+    },
+    "stored_vectors_replay_matches_archived_placements": true,
+    "stored_vectors_replay_mismatch_count": 0,
+    "current_vs_stored_cluster_mismatch_count": 325,
+    "current_vs_stored_top1_entity_mismatch_count": 347,
+    "current_over_stored_total_predicted_mean": 0.9987948473561178,
+    "predicted_mean_changed_count_rtol_1e_10": 341,
+    "predicted_cv_changed_count_rtol_1e_10": 341,
+    "changed_top1_same_description_fraction": 0.8818443804034583,
+    "changed_top1_cosine_tied_within_1e_6_fraction": 0.8818443804034583,
+    "changed_top1_reference_shape_cosine_mean": -0.2516596019268036
+  }
+}
