@@ -1,4 +1,29 @@
 cluster_info/
+models/
+
 __pycache__/
 *.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
 .vscode/
+.idea/
+.DS_Store
+
+# Local agent/runtime state and credentials.
+.agents/
+.codex/
+.aws/
+
+# Keep experiment outputs, but exclude serialized models.
+*.joblib
+*.pkl
+*.pickle
+*.pt
+*.pth
+*.onnx
+*.h5
+*.hdf5
+*.ckpt
+*.safetensors

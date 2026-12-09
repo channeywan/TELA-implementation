@@ -35,11 +35,32 @@ class DirConfig:
     @classmethod
     def ensure_dirs(cls):
         """确保必要的目录存在"""
-        for dir_path in [cls.OUTPUT_DIR, cls.VISUALIZATION_TRACE_DIR, cls.PEAK_DISTRIBUTION_DIR, cls.ODA_DIR, cls.SCDA_DIR, cls.TELA_DIR, cls.Oracle_DIR, cls.MODEL_DIR]:
+        for dir_path in [
+            cls.OUTPUT_DIR,
+            cls.VISUALIZATION_TRACE_DIR,
+            cls.STATISTIC_DIR,
+            cls.PLACEMENT_DIR,
+            cls.ODA_DIR,
+            cls.SCDA_DIR,
+            cls.TELA_DIR,
+            cls.Oracle_DIR,
+            cls.TIDAL_DIR,
+            cls.RoundRobin_DIR,
+            cls.MODEL_DIR,
+            cls.TEMP_DIR,
+            cls.TRASH_DIR,
+            cls.INTERMEDIATE_DIR,
+            cls.MOTIVATION_DIR,
+            cls.EVALUATION_DIR,
+        ]:
             os.makedirs(dir_path, exist_ok=True)
 
 
 class DataConfig:
+    # Dataset membership is fixed so configured aggregate resource means remain
+    # reproducible. Algorithm estimators and placement order use the CLI seed.
+    DATASET_SPLIT_RANDOM_STATE = 42
+
     # 选择分析的集群列表
     # 400, 401, 405, 406, 407, 408, 413, 414, 415, 436, 437, 452, 456, 458, 476, 477, 478, 486, 487, 511, 517, 518, 519,
     # 520, 521, 529, 532, 538, 546, 547, 560, 561, 562, 563, 564, 565, 566, 567, 568, 569, 570, 571, 576, 577, 578, 588,
@@ -61,10 +82,12 @@ class DataConfig:
                         589, 602, 604, 605, 606, 609, 610, 650, 652, 653, 656, 662, 674, 676, 677, 685, 686, 697, 698, 700, 704, 709, 727, 735, 736,
                         742, 748, 752, 753, 754, 756, 757, 771]
 
-    # 评价时间数量
+    # 评价时间数量（一周，每个采样点 5 分钟）
+    EVALUATE_TIME_NUMBER = 2016
     MAX_BANDWIDTH_THRESHOLD = 1e7
-    # 云盘放置数量
-    DISK_NUMBER = 6048
+    # Default target for the flat-subset search. Placement counts come from the
+    # active dataset partition rather than a global constant.
+    DEFAULT_FLAT_SUBSET_SIZE = 22_023
 
     # 云盘最小生命周期（时间戳）
     MIN_TIMESTAMP_NUM = 2016
@@ -110,21 +133,50 @@ class ModelConfig:
     RESERVATION_RATE_FOR_MONITOR = 0.8
     PEAK_PREDICTION_TOLERANCE_FACTOR = 1.3
 
+    # These are the effective monitor values hard-coded by the original
+    # placement implementation.  Naming them here keeps that behavior while
+    # making the active configuration explicit and reusable.
+    PLACEMENT_VIOLATION_WINDOW_SIZE = 1600
+    PLACEMENT_MAX_VIOLATION_OCCURRENCE = 650
+
 
 class WarehouseConfig:
-    # capacity_mean = 7323193/6
-    # bandwidth_mean = 4181941923/6
-    capacity_mean = 1383882/6
-    bandwidth_mean = 192201738/6
-    # CAPACITY_RATIO = np.array([1.1, 1.1, 1, 1, 1, 1])
-    # BANDWIDTH_RATIO = np.array([0.8, 1, 1.2, 1, 1.2, 1.4])
-
-    CAPACITY_RATIO = np.array([1.3, 1.3, 1.3, 1.3, 1.3, 1.3])
-    BANDWIDTH_RATIO = np.array([1.2, 1.2, 1.2, 1.2, 1.2, 1.2])
-    # 仓库最大值矩阵
-    WAREHOUSE_MAX = np.array(
-        [CAPACITY_RATIO*capacity_mean, BANDWIDTH_RATIO*bandwidth_mean]).T
-
-    # 仓库数量
     WAREHOUSE_NUMBER = 6
+    CAPACITY_RATIO = np.full(WAREHOUSE_NUMBER, 1.3, dtype=np.float64)
+    BANDWIDTH_RATIO = np.full(WAREHOUSE_NUMBER, 1.2, dtype=np.float64)
 
+    # Each mean is the corresponding placement-pool sum divided by the six
+    # warehouses. Bandwidth uses the per-disk avg_bandwidth metadata field.
+    DATASET_RESOURCE_MEANS = {
+        "random_30_70": {
+            "capacity_mean": 9_176_038 / WAREHOUSE_NUMBER,
+            "bandwidth_mean": 5_198_047_463.990_08 / WAREHOUSE_NUMBER,
+        },
+        "flat_22023": {
+            "capacity_mean": 5_353_398 / WAREHOUSE_NUMBER,
+            "bandwidth_mean": 1_750_580_205.966_766 / WAREHOUSE_NUMBER,
+        },
+    }
+
+    @classmethod
+    def resource_means(cls, dataset_mode: str) -> tuple[float, float]:
+        try:
+            configured = cls.DATASET_RESOURCE_MEANS[dataset_mode]
+        except KeyError as exc:
+            raise ValueError(
+                f"no warehouse resource means configured for {dataset_mode!r}"
+            ) from exc
+        return (
+            float(configured["capacity_mean"]),
+            float(configured["bandwidth_mean"]),
+        )
+
+    @classmethod
+    def warehouse_max(cls, dataset_mode: str) -> np.ndarray:
+        capacity_mean, bandwidth_mean = cls.resource_means(dataset_mode)
+        return np.column_stack(
+            (
+                cls.CAPACITY_RATIO * capacity_mean,
+                cls.BANDWIDTH_RATIO * bandwidth_mean,
+            )
+        )

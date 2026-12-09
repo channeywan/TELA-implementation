@@ -1,0 +1,103 @@
+{
+  "decision_tree": {
+    "criterion": [
+      "gini",
+      "entropy"
+    ],
+    "max_depth": [
+      4,
+      6,
+      8,
+      10,
+      14,
+      null
+    ],
+    "min_samples_leaf": [
+      5,
+      10,
+      20,
+      50,
+      100
+    ],
+    "max_features": [
+      null,
+      "sqrt",
+      0.7
+    ],
+    "class_weight": [
+      null,
+      "balanced"
+    ]
+  },
+  "random_forest": {
+    "n_estimators": [
+      300,
+      600
+    ],
+    "max_depth": [
+      8,
+      12,
+      20,
+      null
+    ],
+    "min_samples_leaf": [
+      2,
+      5,
+      10,
+      20,
+      50
+    ],
+    "max_features": [
+      "sqrt",
+      0.5,
+      0.8
+    ],
+    "class_weight": [
+      null,
+      "balanced",
+      "balanced_subsample"
+    ]
+  },
+  "extra_trees": {
+    "n_estimators": [
+      300,
+      600
+    ],
+    "max_depth": [
+      8,
+      12,
+      20,
+      null
+    ],
+    "min_samples_leaf": [
+      2,
+      5,
+      10,
+      20,
+      50
+    ],
+    "max_features": [
+      "sqrt",
+      0.5,
+      0.8
+    ],
+    "class_weight": [
+      null,
+      "balanced"
+    ]
+  },
+  "logistic": {
+    "C": [
+      0.001,
+      0.01,
+      0.1,
+      1.0,
+      10.0,
+      100.0
+    ],
+    "class_weight": [
+      null,
+      "balanced"
+    ]
+  }
+}

@@ -46,7 +46,8 @@ LOGGER = logging.getLogger(__name__)
 
 DEFAULT_OUTPUT_DIR = Path(DirConfig.MOTIVATION_DIR) / "trace_cluster_shape_classifier"
 ITEMS_TRACES_CACHE = (
-    Path(DirConfig.CLUSTER_INFO_ROOT) / "trace_cluster_shape_items_and_traces.joblib"
+    Path(DirConfig.CLUSTER_INFO_ROOT)
+    / "disk_items_and_aligned_bandwidth_traces.joblib"
 )
 RAW_INTERVAL_MINUTES = 5
 MINUTES_PER_DAY = 24 * 60
@@ -175,7 +176,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--cluster-method",
-        default="spherical_kmeans",
+        default="kmeans",
         choices=["kmeans", "minibatch_kmeans", "spherical_kmeans"],
     )
     parser.add_argument(
@@ -184,11 +185,11 @@ def build_parser() -> argparse.ArgumentParser:
         choices=["decision_tree", "random_forest", "extra_trees", "logistic", "lightgbm"],
     )
     parser.add_argument("--n-clusters", type=int, default=8)
-    parser.add_argument("--neighbors", type=int, default=20)
+    parser.add_argument("--neighbors", type=int, default=10)
     parser.add_argument("--neighbor-folds", type=int, default=5)
     parser.add_argument("--softmax-temperature", type=float, default=0.0245)
-    parser.add_argument("--window-minutes", type=int, default=60)
-    parser.add_argument("--aggregation", choices=["mean", "max"], default="max")
+    parser.add_argument("--window-minutes", type=int, default=180)
+    parser.add_argument("--aggregation", choices=["mean", "max"], default="mean")
     parser.add_argument(
         "--normalization",
         choices=["mean", "zscore"],

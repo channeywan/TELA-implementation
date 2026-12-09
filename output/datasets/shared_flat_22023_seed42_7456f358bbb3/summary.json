@@ -1,0 +1,15 @@
+{
+  "dataset_id": "shared_flat_22023_seed42_7456f358bbb3",
+  "mode": "shared_flat_22023",
+  "random_state": 42,
+  "all_items": 33079,
+  "training_items": 9923,
+  "placement_items": 22023,
+  "unused_items": 1133,
+  "placement_capacity_sum": 7217158.0,
+  "placement_average_bandwidth_sum": 2508650902.7906747,
+  "capacity_mean_per_warehouse": 1202859.6666666667,
+  "bandwidth_mean_per_warehouse": 418108483.79844576,
+  "warehouse_count": 6,
+  "flat_selection_path": "/data/tidal_info/tidal2/output/motivation/shared_flat_bandwidth_subset_22023/selected_items.csv"
+}

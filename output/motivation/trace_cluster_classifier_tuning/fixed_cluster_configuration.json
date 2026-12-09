@@ -1,0 +1,15 @@
+{
+  "clustering": {
+    "cluster_method": "spherical_kmeans",
+    "n_clusters": 8,
+    "window_minutes": 180,
+    "aggregation": "mean",
+    "normalization": "zscore",
+    "trace_period": "day"
+  },
+  "soft_shape": {
+    "prototype_normalization": "per-prototype zscore (ddof=0)",
+    "final_soft_shape_normalization": "per-sample zscore (ddof=0)",
+    "near_constant_soft_shape_fallback": "predicted hard prototype"
+  }
+}

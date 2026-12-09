@@ -1,0 +1,7 @@
+{
+  "mean": 0.8756265640258789,
+  "std": 0.02436836063861847,
+  "sample_count": 100000,
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "random_state": 42
+}

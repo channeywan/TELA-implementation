@@ -1,0 +1,5 @@
+{
+  "mean_correction_count": 973,
+  "pending_disks": 22023,
+  "scheduling_method": "min_delta_utilization_variance"
+}

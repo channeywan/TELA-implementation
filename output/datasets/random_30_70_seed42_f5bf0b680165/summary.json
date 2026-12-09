@@ -1,0 +1,15 @@
+{
+  "dataset_id": "random_30_70_seed42_f5bf0b680165",
+  "mode": "random_30_70",
+  "random_state": 42,
+  "all_items": 33079,
+  "training_items": 9923,
+  "placement_items": 23156,
+  "unused_items": 0,
+  "placement_capacity_sum": 9176038.0,
+  "placement_average_bandwidth_sum": 5198047463.99008,
+  "capacity_mean_per_warehouse": 1529339.6666666667,
+  "bandwidth_mean_per_warehouse": 866341243.9983467,
+  "warehouse_count": 6,
+  "flat_selection_path": null
+}

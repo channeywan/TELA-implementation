@@ -1,2 +1,0 @@
-实验环境:tidal2
-workload平均值预测:使用xgboost，预测bandwidth，预测目标训练时需进行log变换，预测后需还原。
